@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  /* Neutrals — stone palette */
+  --bg: #F5F5F4;
+  --surface: #FFFFFF;
+  --border: #E7E5E4;
+  --border-strong: #D6D3D1;
+  --text-main: #1C1917;
+  --text-2: #57534E;
+  --text-3: #A8A29E;
+
+  /* Accent — single primary */
+  --accent: #1E40AF;
+  --accent-soft: #EFF6FF;
+
+  /* Semantic */
+  --success: #15803D;
+  --success-soft: #F0FDF4;
+  --warning: #D97706;
+  --warning-soft: #FEF3C7;
+  --danger: #9F1239;
+  --brand-purple: #5B21B6;
+  --brand-purple-soft: #F5F3FF;
+  --star: #F59E0B;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  
+  --color-text-main: var(--text-main);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-purple-soft: var(--brand-purple-soft);
+  --color-star: var(--star);
+
+  --font-sans: "Inter", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-vn: "Be Vietnam Pro", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}

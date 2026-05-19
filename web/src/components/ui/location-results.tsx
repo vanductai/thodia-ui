@@ -1,0 +1,56 @@
+import React from "react";
+import Link from "next/link";
+import { LOCATIONS, BRANDS, fmtRating, fmtNum } from "@/lib/mock-data";
+import { Badge } from "@/components/ui/badge";
+import { StarRating } from "@/components/ui/star-rating";
+
+export function LocationResults({ query = "", brandFilter = [] }: { query?: string; brandFilter?: string[] }) {
+  const locs = LOCATIONS.filter(l => {
+    if (query && !(l.name + l.address).toLowerCase().includes(query.toLowerCase())) return false;
+    if (brandFilter.length && !brandFilter.includes(l.brand || "__none")) return false;
+    return true;
+  });
+
+  return (
+    <div className="flex flex-col gap-2 pb-7">
+      {locs.map(l => {
+        const brand = l.brand ? BRANDS[l.brand] : null;
+        return (
+          <Link key={l.id} href={`/location/${l.id}`} className="flex gap-4 p-3.5 bg-surface border border-border rounded-lg cursor-pointer hover:border-border-strong hover:shadow-sm transition-all group">
+            <div className="w-20 h-16 rounded-md shrink-0" style={{ backgroundColor: l.primaryPhotoBg }} />
+            
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-1.5 mb-0.5">
+                <span className="font-sans font-semibold text-[14px] text-text-main group-hover:text-accent transition-colors">{l.name}</span>
+                <span className="font-mono text-[10px] text-text-3">· ID {l.id.toUpperCase()}</span>
+              </div>
+              <div className="font-sans text-[13px] text-text-2 mb-1.5">
+                {l.type} {brand && <>· <span className="text-accent font-medium">{brand.name}</span></>}
+              </div>
+              <div className="flex gap-4 font-sans text-[12px] text-text-2">
+                <span>📍 {l.address}</span>
+                <span>👥 {l.agents} agents</span>
+                <span>📷 {l.photos} ảnh</span>
+              </div>
+            </div>
+            
+            <div className="w-[130px] shrink-0 text-right">
+              <div className="flex justify-end gap-1 items-center mb-1.5">
+                <StarRating rating={l.rating} />
+                <span className="font-sans text-[13px] font-semibold text-text-main">{fmtRating(l.rating)}</span>
+              </div>
+              <div className="font-mono text-[10px] text-text-3 mb-1.5">{fmtNum(l.reviewCount)} đánh giá</div>
+              <Badge kind={l.openNow ? "verified" : "neutral"}>{l.openNow ? "● Đang mở" : "○ Đóng cửa"}</Badge>
+            </div>
+          </Link>
+        );
+      })}
+      
+      {!locs.length && (
+        <div className="p-8 text-center text-text-3 font-sans text-[13px]">
+          Không tìm thấy địa điểm phù hợp.
+        </div>
+      )}
+    </div>
+  );
+}
