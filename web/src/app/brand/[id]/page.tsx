@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { KPITile } from "@/components/ui/kpi-tile";
 import { StarRating } from "@/components/ui/star-rating";
 import { VerifiedDot } from "@/components/ui/verified-dot";
-import { AIndustryProjectsTab, AIndustryPlansTab, AIndustryPortfolioTab, AIndustryCoursesTab } from "@/components/ui/industry-tabs";
+import { AIndustryProjectsTab, AIndustryPlansTab, AIndustryPortfolioTab, AIndustryCoursesTab, AIndustryVehiclesTab } from "@/components/ui/industry-tabs";
 
 interface CardProps {
   title?: string;
@@ -61,6 +61,7 @@ export default function BrandPage({ params }: Props) {
   const isInsurance = brand.industry === "Bảo hiểm";
   const isFinance = brand.industry === "Tài chính";
   const isEducation = brand.industry === "Giáo dục";
+  const isXeCo = brand.industry === "Xe cộ";
 
   // Dynamic tabs configuration
   const tabs = [
@@ -69,6 +70,7 @@ export default function BrandPage({ params }: Props) {
     ...(isInsurance ? [{ id: "plans", label: "Gói sản phẩm" }] : []),
     ...(isFinance ? [{ id: "portfolio", label: "Quỹ & Hiệu suất" }] : []),
     ...(isEducation ? [{ id: "courses", label: "Khoá học & Đào tạo" }] : []),
+    ...(isXeCo ? [{ id: "vehicles", label: "Danh mục Xe" }] : []),
     { id: "agents", label: `Agents (${brandAgents.length})` },
     { id: "locations", label: `Chi nhánh (${brandLocations.length})` },
     { id: "products", label: `Sản phẩm (${brandProducts.length})` },
@@ -320,6 +322,10 @@ export default function BrandPage({ params }: Props) {
 
           {activeTab === "courses" && isEducation && (
             <AIndustryCoursesTab brandId={brand.id} />
+          )}
+
+          {activeTab === "vehicles" && isXeCo && (
+            <AIndustryVehiclesTab brandId={brand.id} />
           )}
 
           {/* TAB: AGENTS */}

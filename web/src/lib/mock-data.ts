@@ -190,6 +190,21 @@ export const BRANDS: Record<string, Brand> = {
     reviews: 1840,
     cover: "linear-gradient(135deg, #db2777 0%, #f472b6 100%)",
   },
+  fastauto: {
+    id: "fastauto",
+    name: "FastAuto Việt Nam",
+    tagline: "Mua bán ô tô & xe máy uy tín",
+    industry: "Xe cộ",
+    color: "#991b1b",
+    verified: true,
+    founded: 2017,
+    agents: 85,
+    locations: 12,
+    products: 450,
+    rating: 4.7,
+    reviews: 2980,
+    cover: "linear-gradient(135deg, #991b1b 0%, #dc2626 100%)",
+  },
 };
 
 export const AGENTS: Agent[] = [
@@ -464,6 +479,33 @@ export const AGENTS: Agent[] = [
     bio: "Quản lý vận hành & tiệc ngoài của Hương Việt F&B tại khu vực phía Nam.",
     products: 10,
   },
+  {
+    id: "quocanh",
+    name: "Trần Quốc Anh",
+    title: "Chuyên viên tư vấn ô tô",
+    brand: "fastauto",
+    location: "TP. Hồ Chí Minh · Quận 7",
+    locationsCount: 1,
+    avatar: "QA",
+    avatarColor: "#991b1b",
+    rating: 4.8,
+    reviewCount: 142,
+    yearsExp: 6,
+    sales: "120+ xe đã bán",
+    salesYTD: "₫42 tỷ doanh số 2025",
+    responseTime: "~ 15 phút",
+    responseRate: 98,
+    languages: ["Tiếng Việt", "English"],
+    specialty: ["Xe sang nhập khẩu", "Xe điện", "Định giá xe cũ"],
+    certs: ["Chứng chỉ Định giá Xe cũ · Hiệp hội Ô tô VN", "Toyota Certified Advisor", "Chuyên viên Tài chính Ô tô"],
+    badges: ["kyc", "license"],
+    followers: 3820,
+    posts: 84,
+    verified: true,
+    tagline: "Hỗ trợ khách hàng tìm chiếc xe ưng ý nhất với giá tốt nhất.",
+    bio: "6 năm kinh nghiệm trong ngành ô tô, chuyên xe nhập khẩu và các dòng xe điện thông minh mới. Tư vấn nhiệt tình, hỗ trợ thủ tục trả góp 80% giá trị xe.",
+    products: 8,
+  },
 ];
 
 export const LOCATIONS: Location[] = [
@@ -690,6 +732,38 @@ export const LOCATIONS: Location[] = [
     verified: true,
     badges: ["business-verified", "kyc"],
     primaryPhotoBg: "linear-gradient(135deg, #1e5a8a 0%, #2a7fb8 60%, #e0f2fe 100%)",
+  },
+  {
+    id: "fastauto-q7",
+    name: "FastAuto · Chi nhánh Quận 7",
+    brand: "fastauto",
+    type: "Showroom ô tô",
+    address: "1024 Nguyễn Văn Linh, Tân Phong, Q.7, TP.HCM",
+    coords: "10.7289, 106.7024",
+    phone: "+84 28 5410 8822",
+    email: "q7@fastauto.vn",
+    website: "fastauto.vn",
+    hours: {
+      mon: "08:00 – 19:00",
+      tue: "08:00 – 19:00",
+      wed: "08:00 – 19:00",
+      thu: "08:00 – 19:00",
+      fri: "08:00 – 19:00",
+      sat: "08:00 – 18:00",
+      sun: "09:00 – 17:00",
+    },
+    openNow: true,
+    rating: 4.7,
+    reviewCount: 180,
+    photos: 35,
+    agents: 12,
+    yearsAtLocation: 4,
+    categories: ["Showroom ô tô", "Ký gửi xe cũ", "Bảo dưỡng ô tô"],
+    attributes: ["Có chỗ đậu xe", "Phòng chờ VIP", "Lái thử xe"],
+    services: ["Thu mua xe cũ", "Tư vấn trả góp", "Làm thủ tục đăng ký"],
+    verified: true,
+    badges: ["business-verified", "kyc"],
+    primaryPhotoBg: "linear-gradient(135deg, #991b1b 0%, #dc2626 60%, #fee2e2 100%)",
   }
 ];
 
@@ -701,6 +775,8 @@ export const REVIEWS: Review[] = [
 export const PRODUCTS: Product[] = [
   { id: "p1", agentId: "minhanh", brand: "nhatot", name: "Căn hộ Vinhomes Golden River 2PN", price: "₫7.8 tỷ", priceNum: 7800, type: "Bán", area: "78m²", location: "Quận 1", status: "Còn hàng" },
   { id: "p2", agentId: "minhanh", brand: "nhatot", name: "Penthouse Empire City", price: "₫32 tỷ", priceNum: 32000, type: "Bán", area: "220m²", location: "Thủ Đức", status: "Còn hàng" },
+  { id: "p121", agentId: "quocanh", brand: "fastauto", name: "VinFast VF9 Plus - 6 chỗ ngồi", price: "₫1.87 tỷ", priceNum: 1870, type: "Xe mới", area: "—", location: "Quận 7", status: "Còn hàng" },
+  { id: "p122", agentId: "quocanh", brand: "fastauto", name: "Tesla Model Y Standard Range 2024", price: "₫2.1 tỷ", priceNum: 2100, type: "Nhập khẩu", area: "—", location: "Quận 7", status: "Bestseller" },
 ];
 
 export const CATEGORIES: Category[] = [
@@ -710,6 +786,7 @@ export const CATEGORIES: Category[] = [
   { id: "taichinh", label: "Tài chính", count: 84 },
   { id: "education", label: "Giáo dục", count: 142 },
   { id: "beauty", label: "Làm đẹp & Spa", count: 386 },
+  { id: "xeco", label: "Xe cộ", count: 450 },
 ];
 
 export const CITIES = ["Tất cả", "TP. Hồ Chí Minh", "Hà Nội", "Đà Nẵng", "Hải Phòng", "Cần Thơ"];
@@ -762,6 +839,8 @@ export const PRODUCTS_EXT: ProductExt[] = [
   { id: "p118", name: "Liệu trình trẻ hóa da căng bóng SkinGlow", brand: "lasante", agentId: "ngocmai", locationId: "lasante-q3", category: "Làm đẹp & Spa", price: "₫8.2tr", priceNum: 8.2, type: "Liệu trình", area: "—", location: "TP.HCM", status: "Còn hàng", views: 1980, leads: 64 },
   { id: "p119", name: "Biệt thự nghỉ dưỡng ven biển Mỹ An Đà Nẵng", brand: "nhatot", agentId: "myduyen", locationId: "nhatot-dn", category: "BĐS", price: "₫42 tỷ", priceNum: 42000, type: "Bán", area: "350m²", location: "Đà Nẵng", status: "Hot", views: 1560, leads: 22 },
   { id: "p120", name: "Gói An Sinh Giáo Dục vững tương lai", brand: "baoan", agentId: "quanghuy", locationId: null, category: "Bảo hiểm", price: "₫15tr/năm", priceNum: 15, type: "An sinh", area: "—", location: "TP.HCM", status: "Còn hàng", views: 980, leads: 34 },
+  { id: "p121", name: "VinFast VF9 Plus - 6 chỗ ngồi", brand: "fastauto", agentId: "quocanh", locationId: "fastauto-q7", category: "Xe cộ", price: "₫1.87 tỷ", priceNum: 1870, type: "Xe mới", area: "—", location: "Quận 7", status: "Còn hàng", views: 4120, leads: 92 },
+  { id: "p122", name: "Tesla Model Y Standard Range 2024", brand: "fastauto", agentId: "quocanh", locationId: "fastauto-q7", category: "Xe cộ", price: "₫2.1 tỷ", priceNum: 2100, type: "Nhập khẩu", area: "—", location: "Quận 7", status: "Bestseller", views: 3240, leads: 64 },
 ];
 
 export type Order = {

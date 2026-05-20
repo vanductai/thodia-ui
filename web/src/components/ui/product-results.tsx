@@ -24,12 +24,13 @@ export function ProductResults({ query = "", filters = {} }: { query?: string; f
         taichinh: "Tài chính",
         education: "Giáo dục",
         beauty: "Làm đẹp & Spa",
+        xeco: "Xe cộ",
       };
       const targetCategory = industryMap[cat];
       if (targetCategory && p.category !== targetCategory) {
         // fallback to brand industry check
         const brandObj = p.brand ? BRANDS[p.brand] : null;
-        const mappedBrandInd = cat === "bds" ? "Bất động sản" : cat === "baohiem" ? "Bảo hiểm" : cat === "fnb" ? "F&B" : cat === "taichinh" ? "Tài chính" : cat === "education" ? "Giáo dục" : "Làm đẹp & Spa";
+        const mappedBrandInd = cat === "bds" ? "Bất động sản" : cat === "baohiem" ? "Bảo hiểm" : cat === "fnb" ? "F&B" : cat === "taichinh" ? "Tài chính" : cat === "education" ? "Giáo dục" : cat === "xeco" ? "Xe cộ" : "Làm đẹp & Spa";
         if (!brandObj || brandObj.industry !== mappedBrandInd) {
           return false;
         }

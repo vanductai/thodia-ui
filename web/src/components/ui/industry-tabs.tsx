@@ -622,3 +622,55 @@ export function AIndustryCoursesTab({ brandId }: CoursesTabProps) {
     </Card>
   );
 }
+
+// ─── Xe cộ: Vehicles fleet/showroom catalog ────────────────────────
+interface VehiclesTabProps {
+  brandId: string;
+}
+
+export function AIndustryVehiclesTab({ brandId }: VehiclesTabProps) {
+  const vehicles = [
+    { id: "v1", name: "VinFast VF9 Plus", type: "SUV Điện Cỡ Lớn", engine: "Động cơ Điện kép (Dual Motor)", power: "402 mã lực", range: "438 km (WLTP)", price: "₫1.87 tỷ", tag: "Còn hàng", spec: "Pin 92 kWh, Ghế cơ trưởng massage" },
+    { id: "v2", name: "Tesla Model Y Standard 2024", type: "Crossover Điện", engine: "Động cơ Điện đơn RWD", power: "295 mã lực", range: "455 km (WLTP)", price: "₫2.1 tỷ", tag: "Bestseller", spec: "Autopilot bản quyền, Mái kính toàn cảnh" },
+    { id: "v3", name: "Hyundai SantaFe 2.0T HTRAC", type: "SUV 7 Chỗ Đa Dụng", engine: "Turbo 2.0L Xăng", power: "281 mã lực", range: "Xăng tiêu hao ~8.2L/100km", price: "₫1.37 tỷ", tag: "Đang về", spec: "Hệ dẫn động HTRAC 4WD, SmartSense" },
+    { id: "v4", name: "Mercedes-Benz C300 AMG", type: "Sedan Hạng Sang", engine: "2.0L Mild-Hybrid", power: "258 mã lực", range: "Xăng tiêu hao ~6.5L/100km", price: "₫2.19 tỷ", tag: "Còn hàng", spec: "Bodykit AMG thể thao, MBUX thế hệ mới" }
+  ];
+
+  return (
+    <Card title="Showroom & Bảng thông số xe lái thử">
+      <div className="flex flex-col gap-3.5">
+        {vehicles.map((v) => (
+          <div key={v.id} className="p-4 border border-border rounded-lg bg-surface flex flex-col md:flex-row gap-4.5 items-start md:items-center hover:border-border-strong hover:shadow-sm transition-all">
+            <div className="w-12 h-12 rounded-lg bg-bg border border-border flex items-center justify-center font-sans font-bold text-text-main text-[22px] shrink-0">
+              🚗
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex gap-2 items-center mb-1 flex-wrap">
+                <span className="font-sans text-[14.5px] font-bold text-text-main truncate">{v.name}</span>
+                <Badge kind={v.tag === "Còn hàng" || v.tag === "Bestseller" ? "verified" : "neutral"}>
+                  {v.tag}
+                </Badge>
+              </div>
+              <div className="font-sans text-[12px] text-text-2 mb-1">{v.type} — <span className="font-medium text-accent">{v.engine}</span></div>
+              <div className="font-sans text-[11.5px] text-text-3 mb-1.5">{v.spec}</div>
+              <div className="flex gap-3.5 font-sans text-[11px] text-text-2 flex-wrap">
+                <span>⚡ Công suất: {v.power}</span>
+                <span className="text-text-3">·</span>
+                <span>🛣️ Tầm vận hành: {v.range}</span>
+              </div>
+            </div>
+            <div className="text-left md:text-right shrink-0 w-full md:w-auto border-t md:border-t-0 border-border pt-3.5 md:pt-0 flex md:flex-col justify-between md:justify-center items-center md:items-end">
+              <div>
+                <div className="font-mono text-[17px] font-bold text-text-main">{v.price}</div>
+                <div className="font-sans text-[10px] text-text-3 mt-0.5">Giá niêm yết VAT</div>
+              </div>
+              <Link href="/cart" className="mt-0 md:mt-2.5 px-3.5 py-1.5 bg-accent text-surface font-sans text-[11.5px] font-semibold rounded hover:opacity-90 cursor-pointer decoration-transparent">
+                Đăng ký lái thử
+              </Link>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Card>
+  );
+}

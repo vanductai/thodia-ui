@@ -40,6 +40,7 @@ export default async function SearchPage({ searchParams }: Props) {
         taichinh: "Tài chính",
         education: "Giáo dục",
         beauty: "Làm đẹp & Spa",
+        xeco: "Xe cộ",
       };
       const targetIndustry = industryMap[cat];
       if (targetIndustry) {

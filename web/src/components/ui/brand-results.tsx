@@ -24,6 +24,7 @@ export function BrandResults({ query = "", filters = {} }: { query?: string; fil
         taichinh: "Tài chính",
         education: "Giáo dục",
         beauty: "Làm đẹp & Spa",
+        xeco: "Xe cộ",
       };
       if (industryMap[cat] && b.industry !== industryMap[cat]) return false;
     }

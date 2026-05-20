@@ -50,8 +50,8 @@ export default function CartCheckoutPage() {
   const subtotal = items.reduce((sum, item) => sum + (item.priceNum * item.qty), 0);
   const fmtVND = (num: number) => `₫${num.toLocaleString("vi-VN")}`;
 
-  const hasRestrictedItems = items.some(it => it.type === "bds" || it.type === "insurance");
-  const restrictedItems = items.filter(it => it.type === "bds" || it.type === "insurance");
+  const hasRestrictedItems = items.some(it => it.type === "bds" || it.type === "insurance" || it.type === "xeco");
+  const restrictedItems = items.filter(it => it.type === "bds" || it.type === "insurance" || it.type === "xeco");
 
   const updateQty = (key: string, delta: number) => {
     setItems(items.map(it => {
@@ -153,7 +153,7 @@ export default function CartCheckoutPage() {
                       : "bg-accent text-white cursor-pointer hover:opacity-90 active-premium"
                   }`}
                 >
-                  {hasRestrictedItems ? "Checkout bị khóa (Có BĐS/BH)" : "Tiến hành checkout →"}
+                  {hasRestrictedItems ? "Checkout bị khóa (Có BĐS/BH/Xe cộ)" : "Tiến hành checkout →"}
                 </button>
                 <button className={`w-full mt-2 h-9.5 border rounded-md text-[13px] font-medium cursor-pointer transition-colors active-premium ${
                   hasRestrictedItems 

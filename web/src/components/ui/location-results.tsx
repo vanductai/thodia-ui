@@ -26,6 +26,7 @@ export function LocationResults({ query = "", filters = {} }: { query?: string; 
         taichinh: "Tài chính",
         education: "Giáo dục",
         beauty: "Làm đẹp & Spa",
+        xeco: "Xe cộ",
       };
       if (industryMap[cat] && brandInd !== industryMap[cat]) {
         const matchesCat = l.categories.some(c => c.toLowerCase().includes(industryMap[cat].toLowerCase()));
