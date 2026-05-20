@@ -1,20 +1,55 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense } from "react";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { CATEGORIES, CITIES, BRANDS } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
-export function FilterSidebar() {
-  const [activeCat, setActiveCat] = useState("all");
-  const [activeCity, setActiveCity] = useState("Tất cả");
-  const [minRating, setMinRating] = useState<number>(0);
-  const [verified, setVerified] = useState(true);
-  const [brandFilter, setBrandFilter] = useState<string[]>([]);
+function FilterSidebarContent() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
 
-  const toggleBrand = (id: string) => {
-    setBrandFilter((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    );
+  // Read current parameters from URL
+  const activeCat = searchParams.get("cat") || "all";
+  const activeCity = searchParams.get("city") || "Tất cả";
+  const minRating = parseFloat(searchParams.get("rating") || "0");
+  const verified = searchParams.get("verified") !== "false";
+  const brandFilter = searchParams.get("brands") ? searchParams.get("brands")!.split(",") : [];
+
+  const updateFilters = (newParams: Record<string, string | null>) => {
+    const params = new URLSearchParams(searchParams.toString());
+    Object.entries(newParams).forEach(([key, value]) => {
+      if (value === null || value === "" || value === "all" || value === "Tất cả" || value === "0") {
+        params.delete(key);
+      } else {
+        params.set(key, value);
+      }
+    });
+    router.push(`${pathname}?${params.toString()}`);
+  };
+
+  const handleCatSelect = (catId: string) => {
+    updateFilters({ cat: catId });
+  };
+
+  const handleCityChange = (city: string) => {
+    updateFilters({ city: city });
+  };
+
+  const handleRatingSelect = (rating: number) => {
+    updateFilters({ rating: rating.toString() });
+  };
+
+  const handleVerifiedChange = (checked: boolean) => {
+    updateFilters({ verified: checked ? "true" : "false" });
+  };
+
+  const toggleBrand = (brandId: string) => {
+    const nextBrands = brandFilter.includes(brandId)
+      ? brandFilter.filter((x) => x !== brandId)
+      : [...brandFilter, brandId];
+    updateFilters({ brands: nextBrands.length ? nextBrands.join(",") : null });
   };
 
   return (
@@ -25,9 +60,9 @@ export function FilterSidebar() {
       </div>
       <div className="flex flex-col gap-px mb-5.5">
         <button
-          onClick={() => setActiveCat("all")}
+          onClick={() => handleCatSelect("all")}
           className={cn(
-            "flex justify-between items-center px-2.5 py-1.5 rounded-[5px] font-sans text-[13px] text-left transition-colors",
+            "flex justify-between items-center px-2.5 py-1.5 rounded-[5px] font-sans text-[13px] text-left transition-colors cursor-pointer w-full",
             activeCat === "all"
               ? "bg-accent-soft text-accent font-semibold"
               : "bg-transparent text-text-main font-medium hover:bg-bg"
@@ -38,9 +73,9 @@ export function FilterSidebar() {
         {CATEGORIES.map((cat) => (
           <button
             key={cat.id}
-            onClick={() => setActiveCat(cat.id)}
+            onClick={() => handleCatSelect(cat.id)}
             className={cn(
-              "flex justify-between items-center px-2.5 py-1.5 rounded-[5px] font-sans text-[13px] text-left transition-colors",
+              "flex justify-between items-center px-2.5 py-1.5 rounded-[5px] font-sans text-[13px] text-left transition-colors cursor-pointer w-full",
               activeCat === cat.id
                 ? "bg-accent-soft text-accent font-semibold"
                 : "bg-transparent text-text-main font-medium hover:bg-bg"
@@ -65,8 +100,8 @@ export function FilterSidebar() {
       </div>
       <select
         value={activeCity}
-        onChange={(e) => setActiveCity(e.target.value)}
-        className="w-full h-8 px-2 mb-5.5 border border-border rounded-[5px] bg-surface font-sans text-[13px] text-text-main outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+        onChange={(e) => handleCityChange(e.target.value)}
+        className="w-full h-8 px-2 mb-5.5 border border-border rounded-[5px] bg-surface font-sans text-[13px] text-text-main outline-none focus:border-accent focus:ring-1 focus:ring-accent cursor-pointer"
       >
         {CITIES.map((c) => (
           <option key={c} value={c}>
@@ -83,9 +118,9 @@ export function FilterSidebar() {
         {[0, 3, 4, 4.5].map((v) => (
           <button
             key={v}
-            onClick={() => setMinRating(v)}
+            onClick={() => handleRatingSelect(v)}
             className={cn(
-              "flex-1 h-[30px] rounded-[5px] font-mono text-[11px] font-semibold transition-colors border",
+              "flex-1 h-[30px] rounded-[5px] font-mono text-[11px] font-semibold transition-colors border cursor-pointer",
               minRating === v
                 ? "bg-accent-soft text-accent border-accent"
                 : "bg-surface text-text-main border-border hover:bg-bg"
@@ -104,15 +139,15 @@ export function FilterSidebar() {
         <input
           type="checkbox"
           checked={verified}
-          onChange={(e) => setVerified(e.target.checked)}
-          className="accent-accent"
+          onChange={(e) => handleVerifiedChange(e.target.checked)}
+          className="accent-accent cursor-pointer"
         />
         <span className="font-sans text-[13px] text-text-main">
           Đã KYC & License
         </span>
       </label>
       <label className="flex items-center gap-2 px-1 py-1.5 cursor-pointer hover:bg-bg rounded">
-        <input type="checkbox" defaultChecked className="accent-accent" />
+        <input type="checkbox" defaultChecked className="accent-accent cursor-pointer" />
         <span className="font-sans text-[13px] text-text-main">
           Liên kết thương hiệu
         </span>
@@ -132,7 +167,7 @@ export function FilterSidebar() {
               type="checkbox"
               checked={brandFilter.includes(b.id)}
               onChange={() => toggleBrand(b.id)}
-              className="accent-accent shrink-0"
+              className="accent-accent shrink-0 cursor-pointer"
             />
             <span
               className="w-2.5 h-2.5 rounded-sm shrink-0"
@@ -149,7 +184,7 @@ export function FilterSidebar() {
             type="checkbox"
             checked={brandFilter.includes("__none")}
             onChange={() => toggleBrand("__none")}
-            className="accent-accent shrink-0"
+            className="accent-accent shrink-0 cursor-pointer"
           />
           <span className="w-2.5 h-2.5 rounded-sm border border-dashed border-text-3 shrink-0" />
           <span className="font-sans text-[12px] text-text-2 italic flex-1 truncate">
@@ -159,8 +194,8 @@ export function FilterSidebar() {
         </label>
         {brandFilter.length > 0 && (
           <button
-            onClick={() => setBrandFilter([])}
-            className="mt-1 px-1.5 py-1 text-left bg-transparent text-accent font-sans text-[11px] font-medium rounded hover:bg-accent-soft w-fit"
+            onClick={() => updateFilters({ brands: null })}
+            className="mt-1 px-1.5 py-1 text-left bg-transparent text-accent font-sans text-[11px] font-medium rounded hover:bg-accent-soft w-fit cursor-pointer"
           >
             Xóa {brandFilter.length} lựa chọn
           </button>
@@ -178,5 +213,17 @@ export function FilterSidebar() {
         </div>
       </div>
     </aside>
+  );
+}
+
+export function FilterSidebar() {
+  return (
+    <Suspense fallback={
+      <aside className="w-[248px] border-r border-border bg-surface px-[18px] py-4 shrink-0 opacity-50">
+        <div className="text-[12px] text-text-3">Đang tải bộ lọc...</div>
+      </aside>
+    }>
+      <FilterSidebarContent />
+    </Suspense>
   );
 }

@@ -1,13 +1,74 @@
 import React from "react";
 import Link from "next/link";
-import { PRODUCTS_EXT, BRANDS, AGENTS, fmtNum } from "@/lib/mock-data";
+import { PRODUCTS_EXT, BRANDS, AGENTS, LOCATIONS, fmtNum } from "@/lib/mock-data";
 import { Badge } from "@/components/ui/badge";
 import { VerifiedDot } from "@/components/ui/verified-dot";
 
-export function ProductResults({ query = "", brandFilter = [] }: { query?: string; brandFilter?: string[] }) {
+export function ProductResults({ query = "", filters = {} }: { query?: string; filters?: any }) {
+  const cat = filters.cat || "all";
+  const city = filters.city || "Tất cả";
+  const minRating = parseFloat(filters.rating || "0");
+  const verifiedOnly = filters.verified === "true";
+  const brandFilter = filters.brands ? filters.brands.split(",") : [];
+
   const products = PRODUCTS_EXT.filter(p => {
-    if (query && !p.name.toLowerCase().includes(query.toLowerCase())) return false;
-    if (brandFilter.length && !brandFilter.includes(p.brand || "__none")) return false;
+    // 1. Search Query
+    if (query && !p.name.toLowerCase().includes(query.toLowerCase()) && !p.type.toLowerCase().includes(query.toLowerCase())) return false;
+    
+    // 2. Category
+    if (cat && cat !== "all") {
+      const industryMap: Record<string, string> = {
+        bds: "BĐS",
+        baohiem: "Bảo hiểm",
+        fnb: "F&B",
+        taichinh: "Tài chính",
+        education: "Giáo dục",
+        beauty: "Làm đẹp & Spa",
+      };
+      const targetCategory = industryMap[cat];
+      if (targetCategory && p.category !== targetCategory) {
+        // fallback to brand industry check
+        const brandObj = p.brand ? BRANDS[p.brand] : null;
+        const mappedBrandInd = cat === "bds" ? "Bất động sản" : cat === "baohiem" ? "Bảo hiểm" : cat === "fnb" ? "F&B" : cat === "taichinh" ? "Tài chính" : cat === "education" ? "Giáo dục" : "Làm đẹp & Spa";
+        if (!brandObj || brandObj.industry !== mappedBrandInd) {
+          return false;
+        }
+      }
+    }
+
+    // 3. City
+    if (city && city !== "Tất cả") {
+      const locationObj = p.locationId ? LOCATIONS.find(l => l.id === p.locationId) : null;
+      const addr = locationObj ? locationObj.address : p.location || "";
+      if (!addr.toLowerCase().includes(city.toLowerCase()) && !p.location.toLowerCase().includes(city.toLowerCase())) {
+        return false;
+      }
+    }
+
+    // 4. Rating
+    if (minRating > 0) {
+      const agent = p.agentId ? AGENTS.find(a => a.id === p.agentId) : null;
+      const brandObj = p.brand ? BRANDS[p.brand] : null;
+      const rate = agent ? agent.rating : brandObj ? brandObj.rating : 0;
+      if (rate < minRating) return false;
+    }
+
+    // 5. Verified
+    if (verifiedOnly) {
+      const brandObj = p.brand ? BRANDS[p.brand] : null;
+      const agent = p.agentId ? AGENTS.find(a => a.id === p.agentId) : null;
+      const verified = (brandObj && brandObj.verified) || (agent && agent.verified);
+      if (!verified) return false;
+    }
+
+    // 6. Brand
+    if (brandFilter.length > 0) {
+      if (p.brand === null) {
+        if (!brandFilter.includes("__none")) return false;
+      } else {
+        if (!brandFilter.includes(p.brand)) return false;
+      }
+    }
     return true;
   });
 

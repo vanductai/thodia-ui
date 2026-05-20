@@ -4,10 +4,54 @@ import { LOCATIONS, BRANDS, fmtRating, fmtNum } from "@/lib/mock-data";
 import { Badge } from "@/components/ui/badge";
 import { StarRating } from "@/components/ui/star-rating";
 
-export function LocationResults({ query = "", brandFilter = [] }: { query?: string; brandFilter?: string[] }) {
+export function LocationResults({ query = "", filters = {} }: { query?: string; filters?: any }) {
+  const cat = filters.cat || "all";
+  const city = filters.city || "Tất cả";
+  const minRating = parseFloat(filters.rating || "0");
+  const verifiedOnly = filters.verified === "true";
+  const brandFilter = filters.brands ? filters.brands.split(",") : [];
+
   const locs = LOCATIONS.filter(l => {
-    if (query && !(l.name + l.address).toLowerCase().includes(query.toLowerCase())) return false;
-    if (brandFilter.length && !brandFilter.includes(l.brand || "__none")) return false;
+    // 1. Search Query
+    if (query && !(l.name + l.address + l.type).toLowerCase().includes(query.toLowerCase())) return false;
+
+    // 2. Category
+    if (cat && cat !== "all") {
+      const brandObj = l.brand ? BRANDS[l.brand] : null;
+      const brandInd = brandObj ? brandObj.industry : "";
+      const industryMap: Record<string, string> = {
+        bds: "Bất động sản",
+        baohiem: "Bảo hiểm",
+        fnb: "F&B",
+        taichinh: "Tài chính",
+        education: "Giáo dục",
+        beauty: "Làm đẹp & Spa",
+      };
+      if (industryMap[cat] && brandInd !== industryMap[cat]) {
+        const matchesCat = l.categories.some(c => c.toLowerCase().includes(industryMap[cat].toLowerCase()));
+        if (!matchesCat) return false;
+      }
+    }
+
+    // 3. City
+    if (city && city !== "Tất cả") {
+      if (!l.address.toLowerCase().includes(city.toLowerCase()) && !l.name.toLowerCase().includes(city.toLowerCase())) return false;
+    }
+
+    // 4. Rating
+    if (minRating > 0) {
+      if (l.rating < minRating) return false;
+    }
+
+    // 5. Verified
+    if (verifiedOnly) {
+      if (!l.verified) return false;
+    }
+
+    // 6. Brand
+    if (brandFilter.length > 0) {
+      if (!brandFilter.includes(l.brand)) return false;
+    }
     return true;
   });
 

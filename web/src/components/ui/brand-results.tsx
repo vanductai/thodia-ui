@@ -1,11 +1,56 @@
 import React from "react";
 import Link from "next/link";
-import { BRANDS, fmtRating, fmtNum } from "@/lib/mock-data";
+import { BRANDS, LOCATIONS, AGENTS, fmtRating, fmtNum } from "@/lib/mock-data";
 import { Badge } from "@/components/ui/badge";
 import { StarRating } from "@/components/ui/star-rating";
 
-export function BrandResults({ query = "" }: { query?: string }) {
-  const brands = Object.values(BRANDS).filter(b => !query || b.name.toLowerCase().includes(query.toLowerCase()));
+export function BrandResults({ query = "", filters = {} }: { query?: string; filters?: any }) {
+  const cat = filters.cat || "all";
+  const city = filters.city || "Tất cả";
+  const minRating = parseFloat(filters.rating || "0");
+  const verifiedOnly = filters.verified === "true";
+  const brandFilter = filters.brands ? filters.brands.split(",") : [];
+
+  const brands = Object.values(BRANDS).filter(b => {
+    // 1. Search Query
+    if (query && !b.name.toLowerCase().includes(query.toLowerCase()) && !b.tagline.toLowerCase().includes(query.toLowerCase())) return false;
+
+    // 2. Category
+    if (cat && cat !== "all") {
+      const industryMap: Record<string, string> = {
+        bds: "Bất động sản",
+        baohiem: "Bảo hiểm",
+        fnb: "F&B",
+        taichinh: "Tài chính",
+        education: "Giáo dục",
+        beauty: "Làm đẹp & Spa",
+      };
+      if (industryMap[cat] && b.industry !== industryMap[cat]) return false;
+    }
+
+    // 3. City
+    if (city && city !== "Tất cả") {
+      const hasLocInCity = LOCATIONS.some(l => l.brand === b.id && l.address.toLowerCase().includes(city.toLowerCase()));
+      const hasAgentInCity = AGENTS.some(a => a.brand === b.id && a.location.toLowerCase().includes(city.toLowerCase()));
+      if (!hasLocInCity && !hasAgentInCity) return false;
+    }
+
+    // 4. Rating
+    if (minRating > 0) {
+      if (b.rating < minRating) return false;
+    }
+
+    // 5. Verified
+    if (verifiedOnly) {
+      if (!b.verified) return false;
+    }
+
+    // 6. Brand Filter
+    if (brandFilter.length > 0) {
+      if (!brandFilter.includes(b.id)) return false;
+    }
+    return true;
+  });
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pb-7">
