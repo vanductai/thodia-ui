@@ -4,6 +4,18 @@ import React, { Suspense } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { CATEGORIES, CITIES, BRANDS } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
+import { Layers, Building2, ShieldCheck, Utensils, Wallet, GraduationCap, Sparkles, Car } from "lucide-react";
+
+const CAT_ICONS: Record<string, React.ComponentType<any>> = {
+  all: Layers,
+  bds: Building2,
+  baohiem: ShieldCheck,
+  fnb: Utensils,
+  taichinh: Wallet,
+  education: GraduationCap,
+  beauty: Sparkles,
+  xeco: Car,
+};
 
 function FilterSidebarContent() {
   const router = useRouter();
@@ -106,30 +118,39 @@ function FilterSidebarContent() {
                 : "bg-transparent text-text-main font-medium hover:bg-bg"
             )}
           >
-            <span>Tất cả</span>
+            <span className="flex items-center gap-2">
+              <Layers size={14} className={activeCat === "all" ? "text-accent" : "text-text-3"} />
+              <span>Tất cả</span>
+            </span>
           </button>
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => handleCatSelect(cat.id)}
-              className={cn(
-                "flex justify-between items-center px-2.5 py-1.5 rounded-[5px] font-sans text-[13px] text-left transition-colors cursor-pointer w-full active-premium",
-                activeCat === cat.id
-                  ? "bg-accent-soft text-accent font-semibold"
-                  : "bg-transparent text-text-main font-medium hover:bg-bg"
-              )}
-            >
-              <span>{cat.label}</span>
-              <span
+          {CATEGORIES.map((cat) => {
+            const IconComponent = CAT_ICONS[cat.id];
+            return (
+              <button
+                key={cat.id}
+                onClick={() => handleCatSelect(cat.id)}
                 className={cn(
-                  "font-mono text-[11px]",
-                  activeCat === cat.id ? "text-accent" : "text-text-3"
+                  "flex justify-between items-center px-2.5 py-1.5 rounded-[5px] font-sans text-[13px] text-left transition-colors cursor-pointer w-full active-premium",
+                  activeCat === cat.id
+                    ? "bg-accent-soft text-accent font-semibold"
+                    : "bg-transparent text-text-main font-medium hover:bg-bg"
                 )}
               >
-                {cat.count}
-              </span>
-            </button>
-          ))}
+                <span className="flex items-center gap-2">
+                  {IconComponent && <IconComponent size={14} className={activeCat === cat.id ? "text-accent" : "text-text-3"} />}
+                  <span>{cat.label}</span>
+                </span>
+                <span
+                  className={cn(
+                    "font-mono text-[11px]",
+                    activeCat === cat.id ? "text-accent" : "text-text-3"
+                  )}
+                >
+                  {cat.count}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         {/* City */}

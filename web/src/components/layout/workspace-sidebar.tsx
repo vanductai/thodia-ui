@@ -4,9 +4,69 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { WORKSPACES } from "@/lib/mock-data";
-import { Check } from "lucide-react";
+import {
+  Check,
+  Search,
+  User,
+  MapPin,
+  Tag,
+  MessageSquare,
+  Star,
+  Bell,
+  Contact,
+  Lock,
+  Briefcase,
+  BarChart3,
+  FileText,
+  Inbox,
+  HelpCircle,
+  Megaphone,
+  Users,
+  Home,
+  Building,
+  Shield,
+  HeartPulse,
+  CreditCard,
+  ClipboardList,
+  AlertOctagon,
+  BookOpen,
+  Building2,
+  TrendingUp,
+  History,
+  Settings
+} from "lucide-react";
 import { useWorkspace } from "@/lib/workspace-context";
 import { cn } from "@/lib/utils";
+
+const EMOJI_ICON_MAP: Record<string, React.ComponentType<any>> = {
+  "🔍": Search,
+  "👤": User,
+  "📍": MapPin,
+  "🏷": Tag,
+  "💬": MessageSquare,
+  "⭐": Star,
+  "🔔": Bell,
+  "🪪": Contact,
+  "🔒": Lock,
+  "💼": Briefcase,
+  "📊": BarChart3,
+  "🧾": FileText,
+  "📥": Inbox,
+  "❓": HelpCircle,
+  "📢": Megaphone,
+  "👥": Users,
+  "🏠": Home,
+  "🏗": Building,
+  "🛡": Shield,
+  "🩺": HeartPulse,
+  "💳": CreditCard,
+  "📋": ClipboardList,
+  "🚨": AlertOctagon,
+  "📚": BookOpen,
+  "🏢": Building2,
+  "📈": TrendingUp,
+  "📜": History,
+};
 
 const SIDEBAR_NAV: Record<string, any[]> = {
   personal: [
@@ -198,13 +258,22 @@ export function WorkspaceSidebar() {
                     href={href} 
                     onClick={() => setSidebarOpen(false)}
                     className={cn(
-                      "flex items-center gap-2.5 px-2.5 py-1.5 w-full rounded-md transition-colors active-premium",
+                      "flex items-center gap-2.5 px-2.5 py-1.5 w-full rounded-md transition-colors group active-premium",
                       isActive 
                         ? "bg-accent-soft border-l-[3px] border-accent" 
                         : "bg-transparent border-l-[3px] border-transparent hover:bg-bg"
                     )}
                   >
-                    <span className="text-[14px] w-[18px]">{item.icon}</span>
+                    <span className="flex items-center justify-center w-[18px] shrink-0">
+                      {(() => {
+                        const IconComponent = EMOJI_ICON_MAP[item.icon];
+                        return IconComponent ? (
+                          <IconComponent size={14} className={isActive ? "text-accent" : "text-text-3 group-hover:text-text-2"} />
+                        ) : (
+                          <span className="text-[14px] leading-none">{item.icon}</span>
+                        );
+                      })()}
+                    </span>
                     <span className={cn(
                       "flex-1 font-sans text-[13px] truncate",
                       isActive ? "font-semibold text-accent" : "font-medium text-text-main"
@@ -226,8 +295,8 @@ export function WorkspaceSidebar() {
             <div className="font-sans text-[12px] font-semibold text-text-main">Phạm Quân</div>
             <div className="font-sans text-[10px] text-text-3 truncate">quan.pham@gmail.com</div>
           </div>
-          <button className="w-6 h-6 p-0 border-none bg-transparent cursor-pointer text-text-2 hover:text-text-main active-premium">
-            ⚙
+          <button className="w-6 h-6 p-0 border-none bg-transparent cursor-pointer text-text-2 hover:text-text-main flex items-center justify-center active-premium">
+            <Settings size={14} />
           </button>
         </div>
       </aside>
