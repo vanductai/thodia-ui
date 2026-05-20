@@ -7,20 +7,30 @@ import { Badge } from "@/components/ui/badge";
 import { useWorkspace } from "@/lib/workspace-context";
 
 export default function WorkspaceOverviewPage() {
-  const { workspace } = useWorkspace();
+  const { workspace, setSidebarOpen } = useWorkspace();
   const [inviteEmail, setInviteEmail] = useState("");
-
 
   return (
     <div className="flex flex-col h-full bg-bg">
       {/* Top Bar */}
-      <div className="h-11 border-b border-border bg-surface flex items-center px-4.5 gap-2 shrink-0">
-        <div className="w-3.5 h-3.5 rounded-[3px] bg-[#1e5a8a] text-white flex items-center justify-center font-mono text-[8px] font-bold">NT</div>
-        <span className="font-sans text-[12px] text-text-2">Nhà Tốt Holdings</span>
+      <div className="h-11 border-b border-border bg-surface flex items-center px-4 md:px-4.5 gap-2 shrink-0">
+        <button 
+          onClick={() => setSidebarOpen(true)}
+          className="lg:hidden w-7 h-7 flex items-center justify-center bg-bg hover:bg-border text-text-main rounded cursor-pointer mr-1 active-premium font-sans border-none"
+        >
+          ☰
+        </button>
+        <div 
+          className="w-4 h-4 rounded-[3px] text-white flex items-center justify-center font-sans text-[9px] font-bold shrink-0" 
+          style={{ backgroundColor: workspace.color }}
+        >
+          {workspace.icon}
+        </div>
+        <span className="font-sans text-[12px] text-text-2">{workspace.name}</span>
         <span className="text-text-3">/</span>
         <span className="font-sans text-[12px] text-text-main font-semibold">Tổng quan & Cài đặt</span>
         <div className="flex-1" />
-        <button className="px-2.5 py-1 border border-border bg-surface text-text-2 font-sans text-[11px] font-medium rounded hover:bg-bg transition-colors">+ New</button>
+        <button className="px-2.5 py-1 border border-border bg-surface text-text-2 font-sans text-[11px] font-medium rounded hover:bg-bg transition-colors active-premium">+ New</button>
       </div>
 
       <div className="flex-1 overflow-y-auto p-6 md:p-7">

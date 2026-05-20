@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
+import { Inter, Be_Vietnam_Pro, JetBrains_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import { TopNav } from "@/components/layout/top-nav";
 
@@ -20,6 +20,12 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600", "700", "800"],
 });
 
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+});
+
 export const metadata: Metadata = {
   title: "Thodia — Danh bạ thương hiệu & uy tín",
   description: "Danh bạ thương hiệu & uy tín cho customers · sales agents · merchants · platform ops",
@@ -33,7 +39,7 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${inter.variable} ${beVietnamPro.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${beVietnamPro.variable} ${jetbrainsMono.variable} ${outfit.variable} h-full antialiased`}
     >
       <body className="h-full flex flex-col font-sans bg-bg text-text-main overflow-hidden">
         <TopNav />

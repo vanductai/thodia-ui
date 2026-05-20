@@ -114,10 +114,10 @@ export default function MerchantOnboardingPage() {
         </div>
       </div>
 
-      <div className="px-7 py-6 grid grid-cols-1 lg:grid-cols-[260px_1fr_320px] gap-6 items-start max-w-[1400px] mx-auto">
+      <div className="px-4 md:px-7 py-6 grid grid-cols-1 lg:grid-cols-[260px_1fr_320px] gap-6 items-start max-w-[1400px] mx-auto w-full">
         {/* Left Sidebar: Stepper */}
-        <div className="sticky top-[70px] bg-surface border border-border p-4.5 rounded-lg">
-          <div className="mb-4">
+        <div className="lg:sticky lg:top-[70px] bg-surface border border-border p-4.5 rounded-lg w-full">
+          <div>
             <div className="font-mono text-[10px] text-text-3 font-semibold tracking-[1px] mb-1.5 uppercase">
               TIẾN TRÌNH
             </div>
@@ -128,7 +128,7 @@ export default function MerchantOnboardingPage() {
               <span className="font-mono text-[10px] text-text-2 font-semibold">{Math.round(progress)}%</span>
             </div>
           </div>
-          <div className="flex flex-col gap-px">
+          <div className="hidden lg:flex flex-col gap-px mt-4">
             {MERCHANT_ONB_STEPS.map((s, i) => {
               const isPast = i < stepIdx;
               const isCurrent = i === stepIdx;
@@ -139,7 +139,7 @@ export default function MerchantOnboardingPage() {
                   key={s.id}
                   onClick={() => !isFuture && setStepIdx(i)}
                   disabled={isFuture}
-                  className={`flex gap-3 items-center px-2.5 py-2 rounded-md text-left transition-colors w-full
+                  className={`flex gap-3 items-center px-2.5 py-2 rounded-md text-left transition-colors w-full active-premium
                     ${isCurrent ? "bg-accent-soft" : "bg-transparent"}
                     ${isFuture ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:bg-bg"}
                   `}
@@ -156,7 +156,7 @@ export default function MerchantOnboardingPage() {
               );
             })}
           </div>
-          <div className="mt-4.5 p-3 bg-bg border border-border rounded-md text-[11.5px] text-text-2 leading-[1.5]">
+          <div className="hidden lg:block mt-4.5 p-3 bg-bg border border-border rounded-md text-[11.5px] text-text-2 leading-[1.5]">
             <div className="font-mono text-[9px] text-text-3 font-semibold tracking-[1px] mb-1 uppercase">
               SAU KHI XÁC MINH
             </div>

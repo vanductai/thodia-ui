@@ -71,8 +71,18 @@ export default function AgentPage({ params }: Props) {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto bg-bg flex justify-center w-full">
-      <div className="w-full max-w-[1130px] bg-bg min-h-full border-x border-border flex flex-col">
+    <div className="flex-1 overflow-y-auto bg-bg flex justify-center w-full relative">
+      <div className="w-full max-w-[1130px] bg-bg min-h-full border-x border-border flex flex-col pb-[72px] md:pb-0">
+      {/* Floating Bottom Action Bar for Mobile */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface/90 backdrop-blur-md border-t border-border p-3 flex gap-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] animate-slide-up">
+        <button className="flex-1 py-3 bg-accent text-surface font-sans text-[14px] font-semibold rounded-lg hover:opacity-90 active-premium flex items-center justify-center gap-1.5 border-none cursor-pointer">
+          <Phone size={16} /> Liên hệ ngay
+        </button>
+        <button className="flex-1 py-3 bg-surface border border-border-strong text-text-main font-sans text-[14px] font-semibold rounded-lg hover:bg-bg active-premium flex items-center justify-center gap-1.5 cursor-pointer">
+          🔖 Lưu hồ sơ
+        </button>
+      </div>
+
       {/* JSON-LD Script */}
       <script
         type="application/ld+json"

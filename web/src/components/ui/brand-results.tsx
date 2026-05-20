@@ -62,13 +62,13 @@ export function BrandResults({ query = "", filters = {} }: { query?: string; fil
             </div>
           </div>
           <div className="p-3.5">
-            <div className="flex justify-between items-start mb-2">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
               <div>
                 <div className="font-sans font-bold text-[15px] text-text-main group-hover:text-accent transition-colors">{b.name}</div>
                 <div className="font-sans text-[12px] text-text-2 mt-0.5">{b.tagline}</div>
               </div>
-              <div className="text-right">
-                <div className="flex gap-1 items-center justify-end">
+              <div className="text-left sm:text-right shrink-0">
+                <div className="flex gap-1 items-center sm:justify-end">
                   <StarRating rating={b.rating} />
                   <span className="font-sans text-[13px] font-semibold text-text-main">{fmtRating(b.rating)}</span>
                 </div>

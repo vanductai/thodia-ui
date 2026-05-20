@@ -89,9 +89,28 @@ export default async function SearchPage({ searchParams }: Props) {
                  activeTab === "products" ? "Tra cứu Sản phẩm" :
                  activeTab === "locations" ? "Tra cứu Địa điểm" : "Thương hiệu"}
               </h1>
-              <button className="flex items-center gap-1.5 px-3 py-1.5 bg-bg border border-border rounded-md font-sans text-[12px] font-medium text-text-2 hover:text-text-main hover:border-text-main transition-colors">
-                Bản đồ <span>🗺</span>
-              </button>
+              <div className="flex gap-2">
+                {(() => {
+                  const filterParams = { ...params, show_filters: "true" } as any;
+                  Object.keys(filterParams).forEach(key => {
+                    if (filterParams[key] === undefined || filterParams[key] === null) {
+                      delete filterParams[key];
+                    }
+                  });
+                  const filterSearchString = new URLSearchParams(filterParams).toString();
+                  return (
+                    <Link
+                      href={`/?${filterSearchString}`}
+                      className="lg:hidden flex items-center gap-1.5 px-3 py-1.5 bg-bg border border-border rounded-md font-sans text-[12px] font-medium text-text-2 hover:text-text-main hover:border-text-main transition-colors"
+                    >
+                      Bộ Lọc <span>🔍</span>
+                    </Link>
+                  );
+                })()}
+                <button className="flex items-center gap-1.5 px-3 py-1.5 bg-bg border border-border rounded-md font-sans text-[12px] font-medium text-text-2 hover:text-text-main hover:border-text-main transition-colors">
+                  Bản đồ <span>🗺</span>
+                </button>
+              </div>
             </div>
             
             <div className="flex gap-0">

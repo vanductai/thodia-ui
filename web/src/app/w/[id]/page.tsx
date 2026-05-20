@@ -31,7 +31,7 @@ export default function WorkspaceDynamicPage() {
   const params = useParams();
   const router = useRouter();
   const id = params.id as string;
-  const { workspace } = useWorkspace();
+  const { workspace, setSidebarOpen } = useWorkspace();
   const [inviteEmail, setInviteEmail] = useState("");
 
   // Redirect to overview if not in lists
@@ -49,6 +49,18 @@ export default function WorkspaceDynamicPage() {
 
     return (
       <div className="flex-1 overflow-y-auto bg-bg">
+        {/* Mobile Top Bar */}
+        <div className="lg:hidden h-11 border-b border-border bg-surface flex items-center px-4 gap-2 shrink-0">
+          <button 
+            onClick={() => setSidebarOpen(true)}
+            className="w-7 h-7 flex items-center justify-center bg-bg hover:bg-border text-text-main rounded cursor-pointer mr-1 active-premium font-sans border-none"
+          >
+            ☰
+          </button>
+          <div className="w-4 h-4 rounded-full bg-accent text-white flex items-center justify-center font-sans text-[9px] font-bold">Q</div>
+          <span className="font-sans text-[12px] text-text-main font-semibold">Phạm Quân (Cá nhân)</span>
+        </div>
+
         {/* Header */}
         <div className="px-7 py-5 bg-surface border-b border-border">
           <div className="flex gap-4 items-center">
@@ -365,16 +377,24 @@ export default function WorkspaceDynamicPage() {
     );
   }
 
-  // ----------------------------------------------------
-  // PLATFORM WORKSPACE RENDERING
-  // ----------------------------------------------------
   if (workspace.type === "platform") {
     return (
       <div className="flex-1 overflow-y-auto bg-bg">
         {/* Top Bar */}
-        <div className="h-11 border-b border-border bg-surface flex items-center px-4.5 gap-2 shrink-0">
-          <div className="w-3.5 h-3.5 rounded-[3px] bg-stone-900 text-white flex items-center justify-center font-mono text-[8px] font-bold">T</div>
-          <span className="font-sans text-[12px] text-text-2">Thodia Platform Ops</span>
+        <div className="h-11 border-b border-border bg-surface flex items-center px-4 md:px-4.5 gap-2 shrink-0">
+          <button 
+            onClick={() => setSidebarOpen(true)}
+            className="lg:hidden w-7 h-7 flex items-center justify-center bg-bg hover:bg-border text-text-main rounded cursor-pointer mr-1 active-premium font-sans border-none"
+          >
+            ☰
+          </button>
+          <div 
+            className="w-4 h-4 rounded-[3px] text-white flex items-center justify-center font-sans text-[9px] font-bold shrink-0" 
+            style={{ backgroundColor: workspace.color }}
+          >
+            {workspace.icon}
+          </div>
+          <span className="font-sans text-[12px] text-text-2">{workspace.name}</span>
           <span className="text-text-3">/</span>
           <span className="font-sans text-[12px] text-text-main font-semibold capitalize">{id.replace("-", " ")}</span>
           <div className="flex-1" />
@@ -657,9 +677,20 @@ export default function WorkspaceDynamicPage() {
   // Fallback for Merchant Pages not explicitly in specific directories
   return (
     <div className="flex-1 overflow-y-auto bg-bg">
-      <div className="h-11 border-b border-border bg-surface flex items-center px-4.5 gap-2 shrink-0">
-        <div className="w-3.5 h-3.5 rounded-[3px] bg-[#1e5a8a] text-white flex items-center justify-center font-mono text-[8px] font-bold">NT</div>
-        <span className="font-sans text-[12px] text-text-2">Nhà Tốt Holdings</span>
+      <div className="h-11 border-b border-border bg-surface flex items-center px-4 md:px-4.5 gap-2 shrink-0">
+        <button 
+          onClick={() => setSidebarOpen(true)}
+          className="lg:hidden w-7 h-7 flex items-center justify-center bg-bg hover:bg-border text-text-main rounded cursor-pointer mr-1 active-premium font-sans border-none"
+        >
+          ☰
+        </button>
+        <div 
+          className="w-4 h-4 rounded-[3px] text-white flex items-center justify-center font-sans text-[9px] font-bold shrink-0" 
+          style={{ backgroundColor: workspace.color }}
+        >
+          {workspace.icon}
+        </div>
+        <span className="font-sans text-[12px] text-text-2">{workspace.name}</span>
         <span className="text-text-3">/</span>
         <span className="font-sans text-[12px] text-text-main font-semibold capitalize">{id.replace("-", " ")}</span>
         <div className="flex-1" />

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { WORKSPACES } from "@/lib/mock-data";
 import { Check } from "lucide-react";
 import { useWorkspace } from "@/lib/workspace-context";
+import { cn } from "@/lib/utils";
 
 const SIDEBAR_NAV: Record<string, any[]> = {
   personal: [
@@ -75,9 +76,9 @@ function WorkspaceSwitcher({ workspace, onChange }: { workspace: any, onChange: 
     <div className="relative z-50">
       <button 
         onClick={() => setOpen(!open)}
-        className={`w-full flex items-center gap-2.5 p-2 rounded-md border-none text-left cursor-pointer transition-colors ${open ? "bg-bg" : "bg-transparent hover:bg-bg"}`}
+        className={`w-full flex items-center gap-2.5 p-2 rounded-md border-none text-left cursor-pointer transition-colors active-premium ${open ? "bg-bg" : "bg-transparent hover:bg-bg"}`}
       >
-        <div className="w-[26px] h-[26px] rounded-md text-white flex items-center justify-center font-sans font-bold text-[11px] shrink-0" style={{ backgroundColor: workspace.color }}>
+        <div className="w-[26px] h-[26px] rounded-md text-white flex items-center justify-center font-sans font-bold text-[11px] shrink-0 animate-pulse" style={{ backgroundColor: workspace.color }}>
           {workspace.icon}
         </div>
         <div className="flex-1 min-w-0">
@@ -94,13 +95,13 @@ function WorkspaceSwitcher({ workspace, onChange }: { workspace: any, onChange: 
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute top-11 left-0 right-0 bg-surface border border-border-strong rounded-md p-1.5 shadow-md z-50">
+          <div className="absolute top-11 left-0 right-0 bg-surface border border-border-strong rounded-md p-1.5 shadow-premium z-50">
             <div className="font-mono text-[9px] text-text-3 font-semibold tracking-[1px] px-2 pt-1.5 pb-1 uppercase">WORKSPACES</div>
             {WORKSPACES.map(w => (
               <button 
                 key={w.id} 
                 onClick={() => { onChange(w.id); setOpen(false); }}
-                className={`w-full flex items-center gap-2.5 p-2 rounded-md border-none text-left cursor-pointer transition-colors ${w.id === workspace.id ? "bg-accent-soft" : "bg-transparent hover:bg-bg"}`}
+                className={`w-full flex items-center gap-2.5 p-2 rounded-md border-none text-left cursor-pointer transition-colors active-premium ${w.id === workspace.id ? "bg-accent-soft" : "bg-transparent hover:bg-bg"}`}
               >
                 <div className="w-6 h-6 rounded-md text-white flex items-center justify-center font-sans font-bold text-[10px]" style={{ backgroundColor: w.color }}>
                   {w.icon}
@@ -113,11 +114,11 @@ function WorkspaceSwitcher({ workspace, onChange }: { workspace: any, onChange: 
               </button>
             ))}
             <div className="h-px bg-border mx-1 my-1.5" />
-            <button className="w-full flex items-center gap-2 p-2 bg-transparent text-text-2 font-sans text-[12px] text-left border-none rounded-md cursor-pointer hover:bg-bg">
+            <button className="w-full flex items-center gap-2 p-2 bg-transparent text-text-2 font-sans text-[12px] text-left border-none rounded-md cursor-pointer hover:bg-bg active-premium">
               <span className="w-[22px] h-[22px] rounded border border-dashed border-text-3 flex items-center justify-center text-text-3 text-[14px] leading-none">+</span>
               Tạo workspace mới
             </button>
-            <button className="w-full px-2.5 py-1.5 mt-1 bg-transparent text-text-2 font-sans text-[12px] text-left border-none rounded-md cursor-pointer hover:bg-bg">
+            <button className="w-full px-2.5 py-1.5 mt-1 bg-transparent text-text-2 font-sans text-[12px] text-left border-none rounded-md cursor-pointer hover:bg-bg active-premium">
               Quản lý tài khoản · Đăng xuất
             </button>
           </div>
@@ -128,67 +129,108 @@ function WorkspaceSwitcher({ workspace, onChange }: { workspace: any, onChange: 
 }
 
 export function WorkspaceSidebar() {
-  const { activeWsId, setActiveWsId, workspace } = useWorkspace();
+  const { activeWsId, setActiveWsId, workspace, sidebarOpen, setSidebarOpen } = useWorkspace();
   const pathname = usePathname();
   const nav = SIDEBAR_NAV[workspace.type] || [];
 
   return (
-    <aside className="w-[240px] border-r border-border bg-surface flex flex-col shrink-0 overflow-hidden h-screen sticky top-0">
-      <div className="px-2.5 pt-3 pb-1.5 border-b border-border">
-        <WorkspaceSwitcher workspace={workspace} onChange={setActiveWsId} />
-      </div>
+    <>
+      {/* Backdrop overlay for mobile */}
+      {sidebarOpen && (
+        <div 
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden transition-opacity duration-200"
+        />
+      )}
 
-      <div className="p-2.5 pt-3">
-        <div className="relative">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-3">
-            <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" strokeLinecap="round"/>
-          </svg>
-          <input 
-            placeholder="Tìm..." 
-            className="w-full box-border h-[30px] pl-6 pr-2 bg-bg border border-border rounded-md font-sans text-[12px] text-text-main outline-none focus:border-accent" 
-          />
-          <span className="absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[9px] text-text-3 bg-surface px-1 py-0.5 rounded-[3px] border border-border">
-            ⌘K
-          </span>
-        </div>
-      </div>
-
-      <div className="flex-1 overflow-y-auto px-2 pb-3">
-        {nav.map(group => (
-          <div key={group.section} className="mt-2.5">
-            <div className="font-mono text-[9px] text-text-3 font-semibold tracking-[1px] px-2.5 pt-1.5 pb-1 uppercase">{group.section}</div>
-            {group.items.map((item: any) => {
-              // For demonstration, map href to item ID if not present
-              const href = item.href || `/w/${item.id}`;
-              const isActive = pathname === href;
-              
-              return (
-                <Link key={item.id} href={href} className={`flex items-center gap-2.5 px-2.5 py-1.5 w-full rounded-md transition-colors
-                  ${isActive ? "bg-accent-soft border-l-[3px] border-accent" : "bg-transparent border-l-[3px] border-transparent hover:bg-bg"}
-                `}>
-                  <span className="text-[14px] w-[18px]">{item.icon}</span>
-                  <span className={`flex-1 font-sans text-[13px] truncate ${isActive ? "font-semibold text-accent" : "font-medium text-text-main"}`}>
-                    {item.label}
-                  </span>
-                  {item.count !== undefined && <span className="font-mono text-[10px] text-text-3">{item.count}</span>}
-                  {item.badge && <span className="px-1.5 py-0.5 rounded-full bg-accent text-white font-sans text-[10px] font-bold">{item.badge}</span>}
-                </Link>
-              );
-            })}
+      <aside 
+        className={cn(
+          "bg-surface flex flex-col shrink-0 overflow-hidden h-screen border-r border-border",
+          sidebarOpen
+            ? "fixed inset-y-0 left-0 z-50 w-[240px] shadow-premium block"
+            : "hidden lg:flex lg:w-[240px] lg:sticky lg:top-0 lg:z-0"
+        )}
+      >
+        {/* Mobile Sidebar Close Button */}
+        {sidebarOpen && (
+          <div className="px-3 pt-3 pb-1 flex justify-between items-center border-b border-border lg:hidden">
+            <span className="font-mono text-[9px] text-text-3 font-semibold tracking-[1px] uppercase">Menu</span>
+            <button 
+              onClick={() => setSidebarOpen(false)}
+              className="w-6 h-6 rounded-full flex items-center justify-center bg-bg hover:bg-border transition-colors cursor-pointer text-text-2 active-premium font-sans"
+            >
+              ✕
+            </button>
           </div>
-        ))}
-      </div>
+        )}
 
-      <div className="p-3 border-t border-border flex items-center gap-2">
-        <div className="w-6 h-6 rounded-full bg-accent text-white flex items-center justify-center font-sans font-semibold text-[10px] shrink-0">Q</div>
-        <div className="flex-1 min-w-0">
-          <div className="font-sans text-[12px] font-semibold text-text-main">Phạm Quân</div>
-          <div className="font-sans text-[10px] text-text-3 truncate">quan.pham@gmail.com</div>
+        <div className="px-2.5 pt-3 pb-1.5 border-b border-border">
+          <WorkspaceSwitcher workspace={workspace} onChange={(id) => { setActiveWsId(id); setSidebarOpen(false); }} />
         </div>
-        <button className="w-6 h-6 p-0 border-none bg-transparent cursor-pointer text-text-2 hover:text-text-main">
-          ⚙
-        </button>
-      </div>
-    </aside>
+
+        <div className="p-2.5 pt-3">
+          <div className="relative">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-3">
+              <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" strokeLinecap="round"/>
+            </svg>
+            <input 
+              placeholder="Tìm..." 
+              className="w-full box-border h-[30px] pl-6 pr-2 bg-bg border border-border rounded-md font-sans text-[12px] text-text-main outline-none focus:border-accent" 
+            />
+            <span className="absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[9px] text-text-3 bg-surface px-1 py-0.5 rounded-[3px] border border-border">
+              ⌘K
+            </span>
+          </div>
+        </div>
+
+        <div className="flex-1 overflow-y-auto px-2 pb-3">
+          {nav.map(group => (
+            <div key={group.section} className="mt-2.5">
+              <div className="font-mono text-[9px] text-text-3 font-semibold tracking-[1px] px-2.5 pt-1.5 pb-1 uppercase">{group.section}</div>
+              {group.items.map((item: any) => {
+                // For demonstration, map href to item ID if not present
+                const href = item.href || `/w/${item.id}`;
+                const isActive = pathname === href;
+                
+                return (
+                  <Link 
+                    key={item.id} 
+                    href={href} 
+                    onClick={() => setSidebarOpen(false)}
+                    className={cn(
+                      "flex items-center gap-2.5 px-2.5 py-1.5 w-full rounded-md transition-colors active-premium",
+                      isActive 
+                        ? "bg-accent-soft border-l-[3px] border-accent" 
+                        : "bg-transparent border-l-[3px] border-transparent hover:bg-bg"
+                    )}
+                  >
+                    <span className="text-[14px] w-[18px]">{item.icon}</span>
+                    <span className={cn(
+                      "flex-1 font-sans text-[13px] truncate",
+                      isActive ? "font-semibold text-accent" : "font-medium text-text-main"
+                    )}>
+                      {item.label}
+                    </span>
+                    {item.count !== undefined && <span className="font-mono text-[10px] text-text-3">{item.count}</span>}
+                    {item.badge && <span className="px-1.5 py-0.5 rounded-full bg-accent text-white font-sans text-[10px] font-bold">{item.badge}</span>}
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+
+        <div className="p-3 border-t border-border flex items-center gap-2 mt-auto">
+          <div className="w-6 h-6 rounded-full bg-accent text-white flex items-center justify-center font-sans font-semibold text-[10px] shrink-0">Q</div>
+          <div className="flex-1 min-w-0">
+            <div className="font-sans text-[12px] font-semibold text-text-main">Phạm Quân</div>
+            <div className="font-sans text-[10px] text-text-3 truncate">quan.pham@gmail.com</div>
+          </div>
+          <button className="w-6 h-6 p-0 border-none bg-transparent cursor-pointer text-text-2 hover:text-text-main active-premium">
+            ⚙
+          </button>
+        </div>
+      </aside>
+    </>
   );
 }

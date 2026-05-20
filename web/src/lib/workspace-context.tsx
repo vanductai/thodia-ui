@@ -22,12 +22,15 @@ interface WorkspaceContextType {
   activeWsId: string;
   setActiveWsId: (id: string) => void;
   workspace: Workspace;
+  sidebarOpen: boolean;
+  setSidebarOpen: (open: boolean) => void;
 }
 
 const WorkspaceContext = createContext<WorkspaceContextType | undefined>(undefined);
 
 export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const [activeWsId, setActiveWsId] = useState<string>("ws-nhatot");
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
 
   // Read initial value from localStorage if available on client
   useEffect(() => {
@@ -45,7 +48,15 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const workspace = WORKSPACES.find(w => w.id === activeWsId) || WORKSPACES[1];
 
   return (
-    <WorkspaceContext.Provider value={{ activeWsId, setActiveWsId: handleSetActiveWsId, workspace }}>
+    <WorkspaceContext.Provider
+      value={{
+        activeWsId,
+        setActiveWsId: handleSetActiveWsId,
+        workspace,
+        sidebarOpen,
+        setSidebarOpen,
+      }}
+    >
       {children}
     </WorkspaceContext.Provider>
   );

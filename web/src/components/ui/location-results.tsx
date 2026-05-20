@@ -60,31 +60,41 @@ export function LocationResults({ query = "", filters = {} }: { query?: string; 
       {locs.map(l => {
         const brand = l.brand ? BRANDS[l.brand] : null;
         return (
-          <Link key={l.id} href={`/location/${l.id}`} className="flex gap-4 p-3.5 bg-surface border border-border rounded-lg cursor-pointer hover:border-border-strong hover:shadow-sm transition-all group">
-            <div className="w-20 h-16 rounded-md shrink-0" style={{ backgroundColor: l.primaryPhotoBg }} />
-            
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-1.5 mb-0.5">
-                <span className="font-sans font-semibold text-[14px] text-text-main group-hover:text-accent transition-colors">{l.name}</span>
-                <span className="font-mono text-[10px] text-text-3">· ID {l.id.toUpperCase()}</span>
+          <Link key={l.id} href={`/location/${l.id}`} className="flex flex-col md:flex-row gap-3.5 md:gap-4 p-3.5 bg-surface border border-border rounded-lg cursor-pointer hover:border-border-strong hover:shadow-premium-soft transition-all active-premium group">
+            {/* Left section: Photo + Info */}
+            <div className="flex-1 flex gap-3.5 min-w-0">
+              <div className="w-20 h-16 rounded-md shrink-0 flex items-center justify-center text-xl" style={{ backgroundColor: l.primaryPhotoBg }}>
+                📍
               </div>
-              <div className="font-sans text-[13px] text-text-2 mb-1.5">
-                {l.type} {brand && <>· <span className="text-accent font-medium">{brand.name}</span></>}
-              </div>
-              <div className="flex gap-4 font-sans text-[12px] text-text-2">
-                <span>📍 {l.address}</span>
-                <span>👥 {l.agents} agents</span>
-                <span>📷 {l.photos} ảnh</span>
+              
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
+                  <span className="font-sans font-semibold text-[14px] text-text-main group-hover:text-accent transition-colors truncate">{l.name}</span>
+                  <span className="font-mono text-[10px] text-text-3">· ID {l.id.toUpperCase()}</span>
+                </div>
+                <div className="font-sans text-[13px] text-text-2 mb-1.5">
+                  {l.type} {brand && <>· <span className="text-accent font-medium">{brand.name}</span></>}
+                </div>
+                <div className="flex gap-4 font-sans text-[12px] text-text-2 flex-wrap">
+                  <span className="truncate">📍 {l.address}</span>
+                  <span>👥 {l.agents} agents</span>
+                  <span>📷 {l.photos} ảnh</span>
+                </div>
               </div>
             </div>
             
-            <div className="w-[130px] shrink-0 text-right">
-              <div className="flex justify-end gap-1 items-center mb-1.5">
-                <StarRating rating={l.rating} />
-                <span className="font-sans text-[13px] font-semibold text-text-main">{fmtRating(l.rating)}</span>
+            {/* Right section: Rating and Status */}
+            <div className="w-full md:w-[130px] shrink-0 text-left md:text-right flex md:flex-col justify-between items-center md:items-end mt-3 pt-3 md:mt-0 md:pt-0 border-t border-border md:border-none">
+              <div>
+                <div className="flex md:justify-end gap-1 items-center mb-0.5">
+                  <StarRating rating={l.rating} />
+                  <span className="font-sans text-[13px] font-semibold text-text-main">{fmtRating(l.rating)}</span>
+                </div>
+                <div className="font-mono text-[10px] text-text-3">{fmtNum(l.reviewCount)} đánh giá</div>
               </div>
-              <div className="font-mono text-[10px] text-text-3 mb-1.5">{fmtNum(l.reviewCount)} đánh giá</div>
-              <Badge kind={l.openNow ? "verified" : "neutral"}>{l.openNow ? "● Đang mở" : "○ Đóng cửa"}</Badge>
+              <div className="mt-2 md:mt-2">
+                <Badge kind={l.openNow ? "verified" : "neutral"}>{l.openNow ? "● Đang mở" : "○ Đóng cửa"}</Badge>
+              </div>
             </div>
           </Link>
         );

@@ -4,26 +4,41 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
 
-// Mock Cart State
+// Mock Cart State with Mixed Product Types to trigger Checkout Guards
 const MOCK_CART_ITEMS = [
   {
     key: "item-1",
     productName: "VinFast VF 8 Plus",
     brand: "VinFast",
+    category: "Xe cộ",
     subcategory: "Xe ô tô điện",
     note: "Màu đỏ / Nâu",
     qty: 1,
     priceLabel: "₫1,270,000,000",
     priceNum: 1270000000,
+    type: "physical"
   },
   {
     key: "item-2",
-    productName: "Sạc tại nhà 7.4kW",
-    brand: "VinFast",
-    subcategory: "Phụ kiện",
-    qty: 2,
-    priceLabel: "₫14,500,000",
-    priceNum: 14500000,
+    productName: "Căn hộ Vinhomes Grand Park 2PN",
+    brand: "Vinhomes",
+    category: "BĐS",
+    subcategory: "Căn hộ",
+    qty: 1,
+    priceLabel: "₫3,200,000,000",
+    priceNum: 3200000000,
+    type: "bds"
+  },
+  {
+    key: "item-3",
+    productName: "Bảo hiểm An Gia Thịnh Vượng",
+    brand: "Bảo An Insurance",
+    category: "Bảo hiểm",
+    subcategory: "Sức khỏe & Nhân thọ",
+    qty: 1,
+    priceLabel: "₫1,500,000",
+    priceNum: 1500000,
+    type: "insurance"
   }
 ];
 
@@ -34,6 +49,9 @@ export default function CartCheckoutPage() {
 
   const subtotal = items.reduce((sum, item) => sum + (item.priceNum * item.qty), 0);
   const fmtVND = (num: number) => `₫${num.toLocaleString("vi-VN")}`;
+
+  const hasRestrictedItems = items.some(it => it.type === "bds" || it.type === "insurance");
+  const restrictedItems = items.filter(it => it.type === "bds" || it.type === "insurance");
 
   const updateQty = (key: string, delta: number) => {
     setItems(items.map(it => {
@@ -60,9 +78,30 @@ export default function CartCheckoutPage() {
         <span className="text-text-main font-semibold">{step === "checkout" ? "Checkout" : "Giỏ hàng & Yêu cầu báo giá"}</span>
       </div>
 
-      <div className="flex-1 p-6 md:p-7 grid grid-cols-[1fr_360px] gap-6 items-start">
+      <div className="flex-1 p-6 md:p-7 grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6 items-start">
         {step === "cart" && (
-          <CartPane items={items} updateQty={updateQty} remove={remove} />
+          <div className="flex flex-col gap-4">
+            {hasRestrictedItems && (
+              <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-lg flex gap-3 animate-pulse-soft">
+                <span className="text-[20px] shrink-0">⚠️</span>
+                <div className="flex-1 min-w-0">
+                  <div className="font-sans text-[13px] font-bold text-amber-800">
+                    Rào chắn phân loại sản phẩm (Checkout Guard)
+                  </div>
+                  <div className="font-sans text-[12px] text-amber-700 mt-1 leading-[1.55]">
+                    Giỏ hàng chứa sản phẩm đặc thù không được checkout online trực tiếp:
+                    <ul className="list-disc pl-4.5 mt-1 font-semibold">
+                      {restrictedItems.map(it => (
+                        <li key={it.key}>{it.productName} ({it.category})</li>
+                      ))}
+                    </ul>
+                    Theo quy định pháp lý, sản phẩm này chỉ được thực hiện qua quy trình tư vấn & báo giá riêng. Vui lòng <strong>xóa các sản phẩm này</strong> để checkout online, hoặc chọn <strong>"Gửi yêu cầu báo giá"</strong>.
+                  </div>
+                </div>
+              </div>
+            )}
+            <CartPane items={items} updateQty={updateQty} remove={remove} />
+          </div>
         )}
 
         {step === "checkout" && (
@@ -105,16 +144,28 @@ export default function CartCheckoutPage() {
             
             {step === "cart" ? (
               <>
-                <button onClick={() => setStep("checkout")} className="w-full mt-3.5 h-11 bg-accent text-white border-none rounded-md text-[14px] font-semibold cursor-pointer hover:opacity-90 transition-opacity">
-                  Tiến hành checkout →
+                <button 
+                  onClick={() => !hasRestrictedItems && setStep("checkout")} 
+                  disabled={hasRestrictedItems}
+                  className={`w-full mt-3.5 h-11 border-none rounded-md text-[14px] font-semibold transition-all ${
+                    hasRestrictedItems 
+                      ? "bg-[#E7E5E4] text-[#A8A29E] cursor-not-allowed" 
+                      : "bg-accent text-white cursor-pointer hover:opacity-90 active-premium"
+                  }`}
+                >
+                  {hasRestrictedItems ? "Checkout bị khóa (Có BĐS/BH)" : "Tiến hành checkout →"}
                 </button>
-                <button className="w-full mt-2 h-9.5 bg-surface text-text-main border border-border-strong rounded-md text-[13px] font-medium cursor-pointer hover:bg-bg transition-colors">
+                <button className={`w-full mt-2 h-9.5 border rounded-md text-[13px] font-medium cursor-pointer transition-colors active-premium ${
+                  hasRestrictedItems 
+                    ? "bg-accent-soft border-accent/25 text-accent hover:bg-accent-soft/80" 
+                    : "bg-surface border-border-strong text-text-main hover:bg-bg"
+                }`}>
                   📋 Gửi yêu cầu báo giá
                 </button>
               </>
             ) : (
               <>
-                <Link href="/w/overview" className="flex items-center justify-center w-full mt-3.5 h-12 bg-accent text-white border-none rounded-md text-[15px] font-semibold cursor-pointer hover:opacity-90 transition-opacity decoration-transparent">
+                <Link href="/w/overview" className="flex items-center justify-center w-full mt-3.5 h-12 bg-accent text-white border-none rounded-md text-[15px] font-semibold cursor-pointer hover:opacity-90 transition-opacity decoration-transparent active-premium">
                   Đặt hàng & thanh toán
                 </Link>
                 <p className="m-0 mt-2.5 text-[11px] text-text-3 text-center leading-[1.55]">
