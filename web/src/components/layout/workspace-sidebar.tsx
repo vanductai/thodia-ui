@@ -5,11 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { WORKSPACES } from "@/lib/mock-data";
 import { Check } from "lucide-react";
+import { useWorkspace } from "@/lib/workspace-context";
 
 const SIDEBAR_NAV: Record<string, any[]> = {
   personal: [
     { section: "Khám phá", items: [
-      { id: "search", label: "Tra cứu", icon: "🔍", href: "/w" },
+      { id: "search", label: "Tra cứu", icon: "🔍", href: "/" },
       { id: "saved-agents", label: "Agents đã lưu", icon: "👤", count: 2 },
       { id: "saved-locations", label: "Địa điểm đã lưu", icon: "📍", count: 5 },
       { id: "saved-brands", label: "Brands theo dõi", icon: "🏷", count: 3 },
@@ -127,10 +128,8 @@ function WorkspaceSwitcher({ workspace, onChange }: { workspace: any, onChange: 
 }
 
 export function WorkspaceSidebar() {
-  const [activeWsId, setActiveWsId] = useState("ws-nhatot");
+  const { activeWsId, setActiveWsId, workspace } = useWorkspace();
   const pathname = usePathname();
-  
-  const workspace = WORKSPACES.find(w => w.id === activeWsId) || WORKSPACES[0];
   const nav = SIDEBAR_NAV[workspace.type] || [];
 
   return (

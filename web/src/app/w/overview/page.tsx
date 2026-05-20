@@ -1,12 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { AGENTS, AGENT_PROFILES, WORKSPACES } from "@/lib/mock-data";
 import { Badge } from "@/components/ui/badge";
+import { useWorkspace } from "@/lib/workspace-context";
 
 export default function WorkspaceOverviewPage() {
-  const workspace = WORKSPACES[1]; // ws-nhatot (Merchant workspace)
+  const { workspace } = useWorkspace();
   const [inviteEmail, setInviteEmail] = useState("");
+
 
   return (
     <div className="flex flex-col h-full bg-bg">
@@ -70,12 +73,12 @@ export default function WorkspaceOverviewPage() {
               {AGENTS.filter(a => a.brand === workspace.merchantId).slice(0, 6).map(a => (
                 <tr key={a.id} className="border-b border-border hover:bg-bg transition-colors">
                   <td className="py-2.5 px-1.5">
-                    <div className="flex gap-2 items-center">
+                    <Link href={`/agent/${a.id}`} className="flex gap-2 items-center hover:opacity-85 transition-opacity decoration-transparent">
                       <div className="w-[26px] h-[26px] rounded-[5px] text-white flex items-center justify-center font-sans text-[10px] font-semibold shrink-0" style={{ backgroundColor: a.avatarColor }}>
                         {a.avatar}
                       </div>
-                      <span className="font-sans text-[12px] text-text-main font-medium">{a.name}</span>
-                    </div>
+                      <span className="font-sans text-[12px] text-text-main font-medium hover:text-accent transition-colors">{a.name}</span>
+                    </Link>
                   </td>
                   <td className="py-2.5 px-1.5 font-mono text-[11px] text-text-2">{a.id}@thodia.vn</td>
                   <td className="py-2.5 px-1.5">

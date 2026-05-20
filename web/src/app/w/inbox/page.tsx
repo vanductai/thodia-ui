@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { CONTACTS, AGENTS, BRANDS, PRODUCTS_EXT, LEAD_STATUS } from "@/lib/mock-data";
 import { Badge } from "@/components/ui/badge";
 import { Check } from "lucide-react";
@@ -122,14 +123,42 @@ export default function MerchantInboxPage() {
             <span className="text-text-main">{lead.source}</span>
             
             <span className="text-text-2">Brand</span>
-            <span className="text-text-main">{lead.brand ? BRANDS[lead.brand]?.name : "—"}</span>
+            <span className="text-text-main">
+              {lead.brand && BRANDS[lead.brand] ? (
+                <Link href={`/brand/${lead.brand}`} className="text-accent hover:underline decoration-transparent">
+                  {BRANDS[lead.brand].name}
+                </Link>
+              ) : (
+                "—"
+              )}
+            </span>
             
             <span className="text-text-2">Agent gắn</span>
-            <span className="text-text-main">{agent ? `${agent.name} · ${agent.title}` : "Chưa phân bổ"}</span>
+            <span className="text-text-main">
+              {agent ? (
+                <Link href={`/agent/${agent.id}`} className="text-accent hover:underline decoration-transparent">
+                  {agent.name}
+                </Link>
+              ) : (
+                "Chưa phân bổ"
+              )}
+              {agent && ` · ${agent.title}`}
+            </span>
             
             <span className="text-text-2">Sản phẩm quan tâm</span>
             <span className="text-text-main">
-              {lead.productId ? PRODUCTS_EXT.find(p => p.id === lead.productId)?.name : "—"}
+              {lead.productId ? (
+                (() => {
+                  const prod = PRODUCTS_EXT.find(p => p.id === lead.productId);
+                  return prod ? (
+                    <Link href={`/product/${prod.id}`} className="text-accent hover:underline decoration-transparent">
+                      {prod.name}
+                    </Link>
+                  ) : "—";
+                })()
+              ) : (
+                "—"
+              )}
             </span>
             
             <span className="text-text-2">UTM source</span>

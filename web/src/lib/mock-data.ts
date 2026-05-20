@@ -281,7 +281,7 @@ export const LOCATIONS: Location[] = [
     brand: "nhatot",
     type: "Văn phòng môi giới BĐS",
     address: "142 Lê Lợi, P. Bến Thành, Q.1, TP.HCM",
-    coords: "10.7717°N, 106.6986°E",
+    coords: "10.7717, 106.6986",
     phone: "+84 28 3823 1240",
     email: "q1@nhatot.vn",
     website: "nhatot.vn/q1",
@@ -307,6 +307,102 @@ export const LOCATIONS: Location[] = [
     badges: ["business-verified", "google-trusted", "kyc"],
     primaryPhotoBg: "linear-gradient(135deg, #1e5a8a 0%, #2a7fb8 60%, #f0e8d8 100%)",
   },
+  {
+    id: "huongviet-hk",
+    name: "Hương Việt F&B · Chi nhánh Hoàn Kiếm",
+    brand: "huongviet",
+    type: "Nhà hàng ẩm thực Việt",
+    address: "28 Hàng Bè, Q. Hoàn Kiếm, Hà Nội",
+    coords: "21.0341, 105.8532",
+    phone: "+84 24 3926 1824",
+    email: "hoankiem@huongviet.vn",
+    website: "huongviet.vn/hoankiem",
+    hours: {
+      mon: "10:00 – 22:00",
+      tue: "10:00 – 22:00",
+      wed: "10:00 – 22:00",
+      thu: "10:00 – 22:00",
+      fri: "10:00 – 22:00",
+      sat: "10:00 – 22:30",
+      sun: "10:00 – 22:00",
+    },
+    openNow: true,
+    rating: 4.7,
+    reviewCount: 824,
+    photos: 120,
+    agents: 12,
+    yearsAtLocation: 8,
+    categories: ["Nhà hàng ẩm thực Việt", "Phở gia truyền", "Tiệc F&B"],
+    attributes: ["Có máy lạnh", "Wifi miễn phí", "Thanh toán ví điện tử", "Chỗ đỗ xe máy"],
+    services: ["Đặt bàn trước", "Giao hàng tận nơi", "Tiệc gia đình"],
+    verified: true,
+    badges: ["business-verified", "michelin-bib", "kyc"],
+    primaryPhotoBg: "linear-gradient(135deg, #b8451e 0%, #d96a3f 60%, #f59e0b 100%)",
+  },
+  {
+    id: "baoan-q3",
+    name: "Bảo An Group · Văn phòng giao dịch Quận 3",
+    brand: "baoan",
+    type: "Văn phòng bảo hiểm",
+    address: "84 Cao Thắng, Quận 3, TP.HCM",
+    coords: "10.7745, 106.6821",
+    phone: "+84 28 3930 2480",
+    email: "q3@baoan.vn",
+    website: "baoan.vn/q3",
+    hours: {
+      mon: "08:00 – 17:30",
+      tue: "08:00 – 17:30",
+      wed: "08:00 – 17:30",
+      thu: "08:00 – 17:30",
+      fri: "08:00 – 17:30",
+      sat: "08:00 – 12:00",
+      sun: "Đóng cửa",
+    },
+    openNow: true,
+    rating: 4.6,
+    reviewCount: 312,
+    photos: 45,
+    agents: 32,
+    yearsAtLocation: 5,
+    categories: ["Đại lý bảo hiểm", "Tư vấn tài chính", "Bồi thường bảo hiểm"],
+    attributes: ["Sảnh tiếp khách lớn", "Phòng họp riêng", "Nước uống miễn phí"],
+    services: ["Tư vấn gói BH", "Tiếp nhận bồi thường", "Khám sức khỏe đối tác"],
+    verified: true,
+    badges: ["business-verified", "kyc"],
+    primaryPhotoBg: "linear-gradient(135deg, #0a6c4a 0%, #14a072 60%, #a7f3d0 100%)",
+  },
+  {
+    id: "anphu-q1",
+    name: "An Phú Capital · Trụ sở chính Quận 1",
+    brand: "anphu",
+    type: "Văn phòng quản lý quỹ",
+    address: "Tầng 24, Lim Tower, 9-11 Tôn Đức Thắng, Q.1, TP.HCM",
+    coords: "10.7789, 106.7056",
+    phone: "+84 28 3824 9900",
+    email: "info@anphucapital.vn",
+    website: "anphucapital.vn",
+    hours: {
+      mon: "08:30 – 17:30",
+      tue: "08:30 – 17:30",
+      wed: "08:30 – 17:30",
+      thu: "08:30 – 17:30",
+      fri: "08:30 – 17:30",
+      sat: "Đóng cửa",
+      sun: "Đóng cửa",
+    },
+    openNow: true,
+    rating: 4.9,
+    reviewCount: 184,
+    photos: 32,
+    agents: 24,
+    yearsAtLocation: 7,
+    categories: ["Quản lý quỹ đầu tư", "Tư vấn tài chính", "Quản lý gia sản"],
+    attributes: ["View sông Sài Gòn", "Bảo mật cao", "Đỗ xe ô tô"],
+    services: ["Mở tài khoản quỹ", "Tư vấn danh mục đầu tư", "Private banking"],
+    verified: true,
+    badges: ["business-verified", "google-trusted", "kyc"],
+    primaryPhotoBg: "linear-gradient(135deg, #1E40AF 0%, #3B82F6 60%, #EFF6FF 100%)",
+  }
 ];
 
 export const REVIEWS: Review[] = [
@@ -545,3 +641,96 @@ export const SHARED_ORDER_PERSPECTIVES: Record<string, any> = {
     }
   }
 };
+
+export type BlogPost = {
+  id: string;
+  owner: "platform" | "merchant" | "agent";
+  ownerId: string;
+  category: string;
+  title: string;
+  excerpt: string;
+  author: string;
+  authorAvatar: string;
+  publishedAt: string;
+  readTime: number;
+  views: number;
+  cover: string;
+  featured?: boolean;
+  tags: string[];
+};
+
+export type BlogCategory = {
+  id: string;
+  label: string;
+  count: number;
+};
+
+export const BLOG_POSTS: BlogPost[] = [
+  { id: "b1", owner: "platform", ownerId: "thodia", category: "Tin thị trường", title: "Thị trường BĐS Q.1 TP.HCM tháng 5/2026: Giá cho thuê tăng 8% so với quý trước", excerpt: "Phân tích từ dữ liệu Thodia: nguồn cung căn hộ cao cấp khu vực trung tâm vẫn khan hiếm trong khi nhu cầu thuê từ expat tăng mạnh sau Q1.", author: "Thodia Research", authorAvatar: "TR", publishedAt: "14/05/2026", readTime: 6, views: 8420, cover: "linear-gradient(135deg, #1E40AF, #1c2c5b)", featured: true, tags: ["BĐS", "Cho thuê", "TP.HCM"] },
+  { id: "b2", owner: "platform", ownerId: "thodia", category: "Tutorial", title: "Cách viết tiểu sử agent thu hút khách hàng trong 5 phút", excerpt: "Tổng hợp 12 ví dụ bio chuyên nghiệp từ top 1% agent trên Thodia. Cấu trúc 3 phần: chuyên môn · cách làm việc · cam kết.", author: "Thodia Editorial", authorAvatar: "TE", publishedAt: "12/05/2026", readTime: 4, views: 4820, cover: "linear-gradient(135deg, #15803D, #5B21B6)", tags: ["Agent", "Tips"] },
+  { id: "b3", owner: "platform", ownerId: "thodia", category: "Pháp luật", title: "Quy định mới về môi giới BĐS 2026: Những điểm doanh nghiệp cần biết", excerpt: "Tổng hợp các thay đổi của Luật Kinh doanh BĐS sửa đổi 2024 — hiệu lực từ 01/01/2026. Tập trung vào nghĩa vụ kê khai và phí môi giới.", author: "Luật sư Trần Đông", authorAvatar: "LS", publishedAt: "08/05/2026", readTime: 12, views: 12480, cover: "linear-gradient(135deg, #5B21B6, #9F1239)", tags: ["Pháp luật", "BĐS"] },
+  { id: "b4", owner: "merchant", ownerId: "huongviet", category: "Ẩm thực", title: "Câu chuyện bát phở 28 Hàng Bè: 8 năm gìn giữ vị phở Hà Nội cổ", excerpt: "Từ một quán nhỏ năm 2018 đến chuỗi 24 chi nhánh trên toàn quốc, hương vị truyền thống vẫn là kim chỉ nam của Hương Việt.", author: "Hương Việt F&B", authorAvatar: "HV", publishedAt: "10/05/2026", readTime: 5, views: 6240, cover: "linear-gradient(135deg, #b8451e, #d97706)", tags: ["F&B", "Hương Việt"] },
+  { id: "b5", owner: "merchant", ownerId: "nhatot", category: "Hướng dẫn mua nhà", title: "Pháp lý căn hộ Vinhomes: Checklist 12 điểm trước khi đặt cọc", excerpt: "Đội ngũ pháp chế Nhà Tốt chia sẻ checklist đầy đủ để khách hàng tự verify hồ sơ pháp lý của một căn hộ Vinhomes trước khi xuống tiền.", author: "Nhà Tốt Legal Team", authorAvatar: "NT", publishedAt: "06/05/2026", readTime: 8, views: 18420, cover: "linear-gradient(135deg, #1e5a8a, #2a7fb8)", featured: true, tags: ["BĐS", "Pháp lý"] },
+  { id: "b6", owner: "agent", ownerId: "minhanh", category: "Kinh nghiệm cá nhân", title: "5 sai lầm tôi thường thấy ở khách mua căn hộ lần đầu", excerpt: "Sau 8 năm bán hàng và 342 giao dịch thành công, đây là những bài học tôi muốn chia sẻ với khách hàng để tránh bị mất tiền oan.", author: "Nguyễn Minh Anh", authorAvatar: "MA", publishedAt: "11/05/2026", readTime: 7, views: 3240, cover: "linear-gradient(135deg, #1e5a8a, #5B21B6)", tags: ["BĐS", "Tips", "First-buyer"] },
+  { id: "b7", owner: "agent", ownerId: "vanduc", category: "Đầu tư cá nhân", title: "Tại sao tôi khuyên khách hàng Miền Trung nên có ít nhất 30% danh mục là quỹ trái phiếu", excerpt: "Phân tích từ 9 năm tư vấn tài chính cá nhân tại Đà Nẵng — Quảng Nam.", author: "Lê Văn Đức", authorAvatar: "VD", publishedAt: "09/05/2026", readTime: 6, views: 1840, cover: "linear-gradient(135deg, #3a2e6c, #5B21B6)", tags: ["Tài chính", "Đầu tư"] },
+];
+
+export const BLOG_CATEGORIES: BlogCategory[] = [
+  { id: "market", label: "Tin thị trường", count: 124 },
+  { id: "tutorial", label: "Tutorial · Tips", count: 84 },
+  { id: "legal", label: "Pháp luật", count: 48 },
+  { id: "food", label: "Ẩm thực", count: 92 },
+  { id: "buy-guide", label: "Hướng dẫn mua", count: 62 },
+  { id: "experience", label: "Kinh nghiệm cá nhân", count: 218 },
+  { id: "investment", label: "Đầu tư", count: 142 },
+];
+
+export type InsurancePlan = {
+  id: string;
+  brand: string;
+  category: string;
+  name: string;
+  monthlyPrice: number;
+  coverage: number;
+  term: string;
+  features: {
+    health: boolean;
+    accident: boolean;
+    critical: boolean;
+    hospital: number;
+    deathBenefit: number;
+    savings: boolean;
+    [key: string]: boolean | number;
+  };
+  popular?: boolean;
+};
+
+export type MenuItem = {
+  id: string;
+  locationId: string;
+  category: string;
+  name: string;
+  price: number;
+  popular?: boolean;
+  image: string;
+};
+
+export const INSURANCE_PLANS: InsurancePlan[] = [
+  { id: "ip-1", brand: "baoan", category: "Bảo hiểm nhân thọ", name: "Bảo An Sống Khỏe — Cơ bản", monthlyPrice: 1.2, coverage: 500, term: "10 năm", features: { health: true, accident: true, critical: false, hospital: 800, deathBenefit: 500, savings: false } },
+  { id: "ip-2", brand: "baoan", category: "Bảo hiểm nhân thọ", name: "Bảo An Sống Khỏe — Tiêu chuẩn", monthlyPrice: 2.4, coverage: 1200, term: "20 năm", features: { health: true, accident: true, critical: true, hospital: 1500, deathBenefit: 1200, savings: false }, popular: true },
+  { id: "ip-3", brand: "baoan", category: "Bảo hiểm nhân thọ", name: "Bảo An Sống Khỏe — Cao cấp", monthlyPrice: 4.8, coverage: 3000, term: "30 năm", features: { health: true, accident: true, critical: true, hospital: 3000, deathBenefit: 3000, savings: true } },
+  { id: "ip-4", brand: "baoan", category: "Hưu trí", name: "Bảo An Hưu Trí Vàng", monthlyPrice: 1.8, coverage: 0, term: "Đến 60 tuổi", features: { health: false, accident: true, critical: false, hospital: 0, deathBenefit: 0, savings: true } },
+];
+
+export const MENU_ITEMS: MenuItem[] = [
+  { id: "mi-1", locationId: "huongviet-hk", category: "Phở", name: "Phở bò tái nạm", price: 95, popular: true, image: "linear-gradient(135deg, #b8451e, #d96a3f)" },
+  { id: "mi-2", locationId: "huongviet-hk", category: "Phở", name: "Phở gà ta", price: 85, image: "linear-gradient(135deg, #d97706, #f59e0b)" },
+  { id: "mi-3", locationId: "huongviet-hk", category: "Phở", name: "Phở đặc biệt", price: 125, popular: true, image: "linear-gradient(135deg, #92400e, #b8451e)" },
+  { id: "mi-4", locationId: "huongviet-hk", category: "Bún", name: "Bún chả Hà Nội", price: 110, popular: true, image: "linear-gradient(135deg, #b8451e, #d97706)" },
+  { id: "mi-5", locationId: "huongviet-hk", category: "Bún", name: "Bún thang", price: 95, image: "linear-gradient(135deg, #d97706, #fbbf24)" },
+  { id: "mi-6", locationId: "huongviet-hk", category: "Cơm", name: "Cơm tấm sườn nướng", price: 85, image: "linear-gradient(135deg, #92400e, #d97706)" },
+  { id: "mi-7", locationId: "huongviet-hk", category: "Cơm", name: "Cơm gà Hội An", price: 95, image: "linear-gradient(135deg, #d97706, #f59e0b)" },
+  { id: "mi-8", locationId: "huongviet-hk", category: "Cơm", name: "Cơm chiên dương châu", price: 80, image: "linear-gradient(135deg, #b8451e, #f59e0b)" },
+  { id: "mi-9", locationId: "huongviet-hk", category: "Khác", name: "Chả cá Lã Vọng", price: 165, popular: true, image: "linear-gradient(135deg, #d97706, #fbbf24)" },
+  { id: "mi-10", locationId: "huongviet-hk", category: "Khác", name: "Bánh mì nướng muối ớt", price: 35, image: "linear-gradient(135deg, #b8451e, #92400e)" },
+];

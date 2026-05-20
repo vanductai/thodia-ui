@@ -6,10 +6,16 @@ import { ORDERS, AGENTS, PRODUCTS_EXT, BRANDS, ORDER_STATUS, SHARED_ORDER_PERSPE
 import { Badge } from "@/components/ui/badge";
 import { Check } from "lucide-react";
 
-export default function OrderDetailPage({ params }: { params: { id: string } }) {
+interface Props {
+  params: Promise<{
+    id: string;
+  }>;
+}
+
+export default function OrderDetailPage({ params }: Props) {
   const [perspective, setPerspective] = useState<"agent" | "merchant">("agent");
+  const { id: orderId } = React.use(params);
   
-  const orderId = params.id;
   const order = ORDERS.find(o => o.id === orderId) || ORDERS[0];
   const agent = AGENTS.find(a => a.id === order.agentId);
   const product = PRODUCTS_EXT.find(p => p.id === order.productId);
@@ -35,9 +41,9 @@ export default function OrderDetailPage({ params }: { params: { id: string } }) 
 
       {/* Breadcrumb */}
       <div className="px-7 py-3.5 border-b border-border bg-surface text-[12px] text-text-2 flex items-center shrink-0">
-        <button onClick={() => window.history.back()} className="border-none bg-transparent text-text-2 cursor-pointer p-0 hover:text-text-main">
+        <Link href="/w/orders" className="hover:text-text-main transition-colors">
           Đơn hàng
-        </button>
+        </Link>
         <span className="mx-2 text-text-3">/</span>
         <span className="font-mono text-text-main font-semibold">{order.id}</span>
       </div>
@@ -48,7 +54,15 @@ export default function OrderDetailPage({ params }: { params: { id: string } }) 
           <div className="flex justify-between items-start mb-4.5">
             <div>
               <div className="font-mono text-[10px] text-text-3 font-semibold tracking-[1px] mb-1">{order.id} · {order.date} · {order.time}</div>
-              <h1 className="m-0 text-[24px] font-bold text-text-main tracking-[-0.5px]">{order.product}</h1>
+              <h1 className="m-0 text-[24px] font-bold text-text-main tracking-[-0.5px] hover:text-accent transition-colors">
+                {product ? (
+                  <Link href={`/product/${product.id}`} className="decoration-transparent">
+                    {order.product}
+                  </Link>
+                ) : (
+                  order.product
+                )}
+              </h1>
               <div className="text-[13px] text-text-2 mt-1">
                 Khách: <strong className="text-text-main">{order.customer}</strong> · {order.customerPhone} · Kênh {order.channel}
               </div>
@@ -176,26 +190,26 @@ export default function OrderDetailPage({ params }: { params: { id: string } }) 
                 <Badge kind="kyc">KH</Badge>
               </div>
               {agent && (
-                <div className="flex gap-2 items-center">
+                <Link href={`/agent/${agent.id}`} className="flex gap-2 items-center hover:opacity-85 transition-opacity decoration-transparent block text-left">
                   <div className="w-8 h-8 rounded-full text-white flex items-center justify-center font-semibold text-[11px]" style={{ backgroundColor: agent.avatarColor }}>
                     {agent.avatar}
                   </div>
-                  <div className="flex-1">
-                    <div className="text-[12px] font-semibold text-text-main">{agent.name}</div>
-                    <div className="font-mono text-[10px] text-text-3">{agent.title}</div>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-[12px] font-semibold text-text-main truncate">{agent.name}</div>
+                    <div className="font-mono text-[10px] text-text-3 truncate">{agent.title}</div>
                   </div>
                   <Badge kind="license">AG</Badge>
-                </div>
+                </Link>
               )}
               {brand && (
-                <div className="flex gap-2 items-center">
+                <Link href={`/brand/${brand.id}`} className="flex gap-2 items-center hover:opacity-85 transition-opacity decoration-transparent block text-left">
                   <div className="w-8 h-8 rounded-md shrink-0 bg-gradient-to-br from-blue-900 to-blue-700" />
-                  <div className="flex-1">
-                    <div className="text-[12px] font-semibold text-text-main">{brand.name}</div>
-                    <div className="font-mono text-[10px] text-text-3">Nhà Tốt · Q.1</div>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-[12px] font-semibold text-text-main truncate">{brand.name}</div>
+                    <div className="font-mono text-[10px] text-text-3 truncate">Nhà Tốt · Q.1</div>
                   </div>
                   <Badge kind="kyc">MC</Badge>
-                </div>
+                </Link>
               )}
             </div>
           </Card>

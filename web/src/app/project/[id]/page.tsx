@@ -6,10 +6,16 @@ import { PROJECTS, BRANDS, PLATFORM_BRANDS, AGENTS, PRODUCTS_EXT } from "@/lib/m
 import { Badge } from "@/components/ui/badge";
 import { Star, Check } from "lucide-react";
 
-export default function ProjectDetailPage({ params }: { params: { id: string } }) {
+interface Props {
+  params: Promise<{
+    id: string;
+  }>;
+}
+
+export default function ProjectDetailPage({ params }: Props) {
   const [tab, setTab] = useState("overview");
+  const { id: projectId } = React.use(params);
   
-  const projectId = params.id;
   const project = PROJECTS.find(p => p.id === projectId) || PROJECTS[0];
   const brand = PLATFORM_BRANDS[project.brandId] || BRANDS[project.brandId];
   const projectAgents = AGENTS.slice(0, project.keyMerchants?.length ? 4 : 0);
@@ -30,7 +36,7 @@ export default function ProjectDetailPage({ params }: { params: { id: string } }
         {brand && (
           <>
             <span className="mx-2 text-text-3">/</span>
-            <span>{brand.name}</span>
+            <Link href={`/brand/${brand.id}`} className="hover:text-text-main transition-colors">{brand.name}</Link>
           </>
         )}
         <span className="mx-2 text-text-3">/</span>
@@ -66,7 +72,13 @@ export default function ProjectDetailPage({ params }: { params: { id: string } }
                 <span className="font-mono text-[11px] text-text-3 ml-1">thodia.vn/dx/{project.id}</span>
               </div>
               <div className="text-[14px] text-text-2 mb-2.5">
-                {project.type} · Chủ đầu tư <button className="border-none bg-transparent text-accent cursor-pointer font-medium p-0 hover:underline">{project.developer}</button>
+                {project.type} · Chủ đầu tư {brand ? (
+                  <Link href={`/brand/${brand.id}`} className="text-accent font-medium hover:underline decoration-transparent">
+                    {project.developer}
+                  </Link>
+                ) : (
+                  <span className="font-medium text-text-main">{project.developer}</span>
+                )}
               </div>
               <div className="text-[13px] text-text-2 mb-1.5">📍 {project.address}</div>
               <div className="flex gap-3.5 text-[12px] text-text-2 mt-2">
@@ -317,22 +329,22 @@ function ProjectAgents({ agents, project }: any) {
     <Card title={`${project.agents} agents đang phụ trách dự án`}>
       <div className="grid grid-cols-2 gap-2.5 mt-4">
         {agents.map((a: any) => (
-          <div key={a.id} className="flex gap-3 p-3 border border-border rounded-md cursor-pointer hover:border-accent transition-colors">
+          <Link href={`/agent/${a.id}`} key={a.id} className="flex gap-3 p-3 border border-border rounded-md cursor-pointer hover:border-accent transition-colors decoration-transparent text-left">
             <div className="w-11 h-11 rounded-md text-white flex items-center justify-center font-semibold text-[15px] shrink-0" style={{ backgroundColor: a.avatarColor }}>{a.avatar}</div>
             <div className="flex-1 min-w-0">
               <div className="flex gap-1.5 items-center">
-                <span className="font-semibold text-[13px] truncate">{a.name}</span>
+                <span className="font-semibold text-[13px] text-text-main truncate">{a.name}</span>
                 {a.verified && <span className="w-3.5 h-3.5 rounded-full bg-accent text-white flex items-center justify-center shrink-0"><Check size={8}/></span>}
               </div>
               <div className="text-[11px] text-text-2 mt-0.5 truncate">{BRANDS[a.brand]?.name}</div>
               <div className="flex items-center gap-1.5 mt-1 text-[11px]">
                 <Star size={10} className="text-warning fill-warning" />
-                <span className="font-semibold">{a.rating.toFixed(1)}</span>
+                <span className="font-semibold text-text-main">{a.rating.toFixed(1)}</span>
                 <span className="text-text-3">({a.reviewCount})</span>
               </div>
             </div>
             <button className="self-center px-2.5 py-1.5 border-none bg-accent text-white font-semibold text-[11px] rounded-[4px] cursor-pointer hover:opacity-90">Chat</button>
-          </div>
+          </Link>
         ))}
       </div>
     </Card>

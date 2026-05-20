@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { ORDERS, AGENTS, ORDER_STATUS } from "@/lib/mock-data";
 
 export default function MerchantOrdersPage() {
@@ -87,7 +88,11 @@ export default function MerchantOrdersPage() {
                   const st = (ORDER_STATUS as any)[o.status];
                   return (
                     <tr key={o.id} className="border-b border-border cursor-pointer hover:bg-bg transition-colors">
-                      <td className="py-2.5 px-2 font-mono text-[11px] text-accent font-medium">{o.id}</td>
+                      <td className="py-2.5 px-2 font-mono text-[11px] text-accent font-medium">
+                        <Link href={`/order/${o.id}`} className="hover:underline decoration-transparent">
+                          {o.id}
+                        </Link>
+                      </td>
                       <td className="py-2.5 px-2">
                         <div className="font-sans text-[12px] text-text-main">{o.date}</div>
                         <div className="font-mono text-[10px] text-text-3">{o.time}</div>
@@ -97,17 +102,23 @@ export default function MerchantOrdersPage() {
                         <div className="font-mono text-[10px] text-text-3">{o.customerPhone}</div>
                       </td>
                       <td className="py-2.5 px-2 font-sans text-[12px] text-text-main max-w-[200px] truncate" title={o.product}>
-                        {o.product}
+                        {o.productId ? (
+                          <Link href={`/product/${o.productId}`} className="hover:text-accent hover:underline decoration-transparent">
+                            {o.product}
+                          </Link>
+                        ) : (
+                          o.product
+                        )}
                       </td>
                       <td className="py-2.5 px-2">
-                        {agent && (
-                          <div className="flex gap-1.5 items-center">
+                        {agent ? (
+                          <Link href={`/agent/${agent.id}`} className="flex gap-1.5 items-center hover:opacity-85 transition-opacity decoration-transparent">
                             <div className="w-5 h-5 rounded-full text-white flex items-center justify-center font-sans text-[9px] font-semibold" style={{ backgroundColor: agent.avatarColor }}>
                               {agent.avatar}
                             </div>
-                            <span className="font-sans text-[11px] text-text-2">{agent.name.split(" ").slice(-1)[0]}</span>
-                          </div>
-                        )}
+                            <span className="font-sans text-[11px] text-text-2 hover:text-accent">{agent.name.split(" ").slice(-1)[0]}</span>
+                          </Link>
+                        ) : null}
                       </td>
                       <td className="py-2.5 px-2 font-sans text-[11px] text-text-2">{o.channel}</td>
                       <td className="py-2.5 px-2 font-mono text-[12px] text-text-main font-semibold whitespace-nowrap">{o.amount}</td>
