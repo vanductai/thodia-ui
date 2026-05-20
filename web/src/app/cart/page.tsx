@@ -50,7 +50,8 @@ export default function CartCheckoutPage() {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto bg-bg h-screen flex flex-col font-sans">
+    <div className="flex-1 overflow-y-auto bg-bg flex justify-center w-full">
+      <div className="w-full max-w-[1130px] bg-bg min-h-full border-x border-border flex flex-col font-sans">
       <div className="px-7 py-3.5 border-b border-border bg-surface text-[12px] text-text-2 flex items-center shrink-0">
         <button onClick={() => step === "checkout" ? setStep("cart") : window.history.back()} className="border-none bg-transparent text-text-2 cursor-pointer p-0 hover:text-text-main">
           {step === "checkout" ? "Giỏ hàng" : "Tra cứu"}
@@ -123,6 +124,7 @@ export default function CartCheckoutPage() {
             )}
           </Card>
         </aside>
+      </div>
       </div>
     </div>
   );

@@ -53,7 +53,8 @@ export default function OnboardingPage() {
   const goBack = () => setStepIdx(s => Math.max(s - 1, 0));
 
   return (
-    <div className="flex-1 overflow-y-auto bg-bg font-sans">
+    <div className="flex-1 overflow-y-auto bg-bg flex justify-center w-full">
+      <div className="w-full max-w-[1130px] bg-bg min-h-full border-x border-border flex flex-col font-sans">
       <div className="px-7 py-3.5 border-b border-border bg-surface flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Link href="/" className="text-text-2 text-[12px] hover:text-text-main transition-colors">← Thoát</Link>
@@ -155,7 +156,8 @@ export default function OnboardingPage() {
         </div>
       </div>
     </div>
-  );
+  </div>
+);
 }
 
 // --- Common Components ---

@@ -25,7 +25,8 @@ export default function ProjectDetailPage({ params }: Props) {
   const fmtRating = (r: number) => r.toFixed(1);
 
   return (
-    <div className="flex-1 overflow-y-auto bg-bg h-screen flex flex-col font-sans">
+    <div className="flex-1 overflow-y-auto bg-bg flex justify-center w-full">
+      <div className="w-full max-w-[1130px] bg-bg min-h-full border-x border-border flex flex-col font-sans">
       {/* Breadcrumb */}
       <div className="px-7 py-3.5 border-b border-border bg-surface text-[12px] text-text-2 flex items-center shrink-0">
         <button onClick={() => window.history.back()} className="border-none bg-transparent text-text-2 cursor-pointer p-0 hover:text-text-main">
@@ -154,7 +155,8 @@ export default function ProjectDetailPage({ params }: Props) {
         {tab === "schema" && <ProjectSchema project={project} brand={brand} />}
       </div>
     </div>
-  );
+  </div>
+);
 }
 
 function ProjectOverview({ project }: any) {

@@ -24,7 +24,8 @@ export default function OrderDetailPage({ params }: Props) {
   const isAgent = perspective === "agent";
 
   return (
-    <div className="flex-1 overflow-y-auto bg-bg h-screen flex flex-col font-sans">
+    <div className="flex-1 overflow-y-auto bg-bg flex justify-center w-full">
+      <div className="w-full max-w-[1130px] bg-bg min-h-full border-x border-border flex flex-col font-sans">
       {/* Perspective Toggle Bar */}
       <div className={`px-7 py-2.5 flex items-center gap-3 shrink-0 text-white ${isAgent ? "bg-[#1e5a8a]" : "bg-[#5B21B6]"}`}>
         <span className="font-mono text-[10px] font-bold tracking-[1.2px] opacity-85">GÓC NHÌN · {isAgent ? "AGENT" : "MERCHANT"}</span>
@@ -216,7 +217,8 @@ export default function OrderDetailPage({ params }: Props) {
         </div>
       </div>
     </div>
-  );
+  </div>
+);
 }
 
 function Kpi({ label, value, sub, highlight = false, last = false }: any) {

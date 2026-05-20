@@ -91,7 +91,8 @@ export default function MerchantOnboardingPage() {
   const goBack = () => setStepIdx(s => Math.max(s - 1, 0));
 
   return (
-    <div className="flex-1 overflow-y-auto bg-bg font-sans min-h-screen pb-12">
+    <div className="flex-1 overflow-y-auto bg-bg flex justify-center w-full min-h-screen">
+      <div className="w-full max-w-[1130px] bg-bg min-h-full border-x border-border flex flex-col font-sans pb-12">
       {/* Header */}
       <div className="px-7 py-3.5 border-b border-border bg-surface flex items-center justify-between sticky top-0 z-10">
         <div className="flex items-center gap-3">
@@ -281,7 +282,8 @@ export default function MerchantOnboardingPage() {
         </div>
       </div>
     </div>
-  );
+  </div>
+);
 }
 
 // --- Common Components ---

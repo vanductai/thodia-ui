@@ -31,7 +31,8 @@ export default function BlogListPage() {
   const grid = posts.filter(p => p.id !== (featured?.id || ""));
 
   return (
-    <div className="flex-1 overflow-y-auto bg-bg min-h-screen font-sans">
+    <div className="flex-1 overflow-y-auto bg-bg flex justify-center w-full">
+      <div className="w-full max-w-[1130px] bg-bg min-h-full border-x border-border flex flex-col font-sans">
       {/* Header */}
       <div className="px-7 py-6 bg-surface border-b border-border">
         <div className="font-mono text-[10px] text-text-3 font-semibold tracking-[1px] uppercase mb-1">
@@ -215,5 +216,6 @@ export default function BlogListPage() {
         </div>
       </div>
     </div>
-  );
+  </div>
+);
 }

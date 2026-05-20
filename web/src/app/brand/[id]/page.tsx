@@ -99,8 +99,9 @@ export default function BrandPage({ params }: Props) {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto bg-bg">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    <div className="flex-1 overflow-y-auto bg-bg flex justify-center w-full">
+      <div className="w-full max-w-[1130px] bg-bg min-h-full border-x border-border flex flex-col">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       {/* Breadcrumb */}
       <div className="px-7 py-3.5 border-b border-border bg-surface font-sans text-[12px] text-text-2">
@@ -601,5 +602,6 @@ export default function BrandPage({ params }: Props) {
         </div>
       </div>
     </div>
-  );
+  </div>
+);
 }

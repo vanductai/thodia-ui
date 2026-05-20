@@ -19,7 +19,8 @@ export default async function BlogPostPage({ params }: Props) {
   const related = BLOG_POSTS.filter(p => p.id !== post.id && p.category === post.category).slice(0, 3);
 
   return (
-    <div className="flex-1 overflow-y-auto bg-bg min-h-screen font-sans">
+    <div className="flex-1 overflow-y-auto bg-bg flex justify-center w-full">
+      <div className="w-full max-w-[1130px] bg-bg min-h-full border-x border-border flex flex-col font-sans">
       {/* Breadcrumb Bar */}
       <div className="px-7 py-3.5 bg-surface border-b border-border text-[12px] text-text-2 flex items-center gap-1.5">
         <Link href="/blog" className="hover:text-text-main transition-colors decoration-transparent">
@@ -132,6 +133,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

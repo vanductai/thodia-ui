@@ -76,88 +76,90 @@ export default async function SearchPage({ searchParams }: Props) {
   });
 
   return (
-    <div className="flex flex-1 overflow-hidden">
-      <FilterSidebar />
-      
-      <main className="flex-1 flex flex-col bg-bg overflow-hidden relative">
-        {/* Header / Tabs */}
-        <div className="px-7 pt-4 bg-surface border-b border-border z-10 sticky top-0 shadow-sm">
-          <div className="flex justify-between items-center mb-3">
-            <h1 className="font-sans text-[20px] font-bold text-text-main m-0 tracking-[-0.3px]">
-              {activeTab === "agents" ? "Tra cứu Agent" : 
-               activeTab === "products" ? "Tra cứu Sản phẩm" :
-               activeTab === "locations" ? "Tra cứu Địa điểm" : "Thương hiệu"}
-            </h1>
-            <button className="flex items-center gap-1.5 px-3 py-1.5 bg-bg border border-border rounded-md font-sans text-[12px] font-medium text-text-2 hover:text-text-main hover:border-text-main transition-colors">
-              Bản đồ <span>🗺</span>
-            </button>
-          </div>
-          
-          <div className="flex gap-0">
-            {[
-              ["agents", "Agents (Verified)"],
-              ["products", "Sản phẩm"],
-              ["locations", "Địa điểm / Dự án"],
-              ["brands", "Thương hiệu"]
-            ].map(([id, label]) => {
-              // Construct href preserving other filter params
-              const queryParams: Record<string, string> = { ...params, tab: id } as any;
-              // Clean up undefined / null keys
-              Object.keys(queryParams).forEach(key => {
-                if (queryParams[key] === undefined || queryParams[key] === null) {
-                  delete queryParams[key];
-                }
-              });
-              const searchString = new URLSearchParams(queryParams).toString();
-              
-              return (
-                <Link 
-                  key={id} 
-                  href={`/?${searchString}`}
-                  className={`px-4 py-2.5 font-sans text-[13px] border-b-2 transition-colors -mb-px ${
-                    activeTab === id 
-                      ? "font-semibold text-text-main border-text-main" 
-                      : "font-medium text-text-2 border-transparent hover:text-text-main hover:border-text-3"
-                  }`}
-                >
-                  {label}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Results Area */}
-        <div className="flex-1 overflow-y-auto px-7 py-5">
-          <div className="flex justify-between items-center mb-4">
-            <span className="font-sans text-[12px] text-text-2">
-              Hiển thị kết quả nổi bật khu vực {city !== "Tất cả" ? city : "Toàn quốc"} {query ? `cho "${query}"` : ""}
-            </span>
-            <select className="h-[28px] px-2 bg-transparent border-none font-sans text-[12px] font-medium text-text-main outline-none cursor-pointer hover:bg-bg rounded">
-              <option>Sắp xếp: Thodia Rank</option>
-              <option>Đánh giá cao nhất</option>
-              <option>Gần đây nhất</option>
-            </select>
-          </div>
-          
-          {activeTab === "agents" && (
-            <div className="flex flex-col gap-2 pb-7">
-              {agentResults.map((agent) => (
-                <AgentCard key={agent.id} agent={agent} />
-              ))}
-              {!agentResults.length && (
-                <div className="p-8 text-center text-text-3 font-sans text-[13px]">
-                  Không tìm thấy Agent phù hợp.
-                </div>
-              )}
+    <div className="flex-1 flex justify-center overflow-hidden w-full bg-bg">
+      <div className="flex w-full max-w-[1130px] border-x border-border bg-surface overflow-hidden">
+        <FilterSidebar />
+        
+        <main className="flex-1 flex flex-col bg-bg overflow-hidden relative">
+          {/* Header / Tabs */}
+          <div className="px-7 pt-4 bg-surface border-b border-border z-10 sticky top-0 shadow-sm">
+            <div className="flex justify-between items-center mb-3">
+              <h1 className="font-sans text-[20px] font-bold text-text-main m-0 tracking-[-0.3px]">
+                {activeTab === "agents" ? "Tra cứu Agent" : 
+                 activeTab === "products" ? "Tra cứu Sản phẩm" :
+                 activeTab === "locations" ? "Tra cứu Địa điểm" : "Thương hiệu"}
+              </h1>
+              <button className="flex items-center gap-1.5 px-3 py-1.5 bg-bg border border-border rounded-md font-sans text-[12px] font-medium text-text-2 hover:text-text-main hover:border-text-main transition-colors">
+                Bản đồ <span>🗺</span>
+              </button>
             </div>
-          )}
+            
+            <div className="flex gap-0">
+              {[
+                ["agents", "Agents (Verified)"],
+                ["products", "Sản phẩm"],
+                ["locations", "Địa điểm / Dự án"],
+                ["brands", "Thương hiệu"]
+              ].map(([id, label]) => {
+                // Construct href preserving other filter params
+                const queryParams: Record<string, string> = { ...params, tab: id } as any;
+                // Clean up undefined / null keys
+                Object.keys(queryParams).forEach(key => {
+                  if (queryParams[key] === undefined || queryParams[key] === null) {
+                    delete queryParams[key];
+                  }
+                });
+                const searchString = new URLSearchParams(queryParams).toString();
+                
+                return (
+                  <Link 
+                    key={id} 
+                    href={`/?${searchString}`}
+                    className={`px-4 py-2.5 font-sans text-[13px] border-b-2 transition-colors -mb-px ${
+                      activeTab === id 
+                        ? "font-semibold text-text-main border-text-main" 
+                        : "font-medium text-text-2 border-transparent hover:text-text-main hover:border-text-3"
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
 
-          {activeTab === "products" && <ProductResults query={query} filters={params} />}
-          {activeTab === "locations" && <LocationResults query={query} filters={params} />}
-          {activeTab === "brands" && <BrandResults query={query} filters={params} />}
-        </div>
-      </main>
+          {/* Results Area */}
+          <div className="flex-1 overflow-y-auto px-7 py-5">
+            <div className="flex justify-between items-center mb-4">
+              <span className="font-sans text-[12px] text-text-2">
+                Hiển thị kết quả nổi bật khu vực {city !== "Tất cả" ? city : "Toàn quốc"} {query ? `cho "${query}"` : ""}
+              </span>
+              <select className="h-[28px] px-2 bg-transparent border-none font-sans text-[12px] font-medium text-text-main outline-none cursor-pointer hover:bg-bg rounded">
+                <option>Sắp xếp: Thodia Rank</option>
+                <option>Đánh giá cao nhất</option>
+                <option>Gần đây nhất</option>
+              </select>
+            </div>
+            
+            {activeTab === "agents" && (
+              <div className="flex flex-col gap-2 pb-7">
+                {agentResults.map((agent) => (
+                  <AgentCard key={agent.id} agent={agent} />
+                ))}
+                {!agentResults.length && (
+                  <div className="p-8 text-center text-text-3 font-sans text-[13px]">
+                    Không tìm thấy Agent phù hợp.
+                  </div>
+                )}
+              </div>
+            )}
+
+            {activeTab === "products" && <ProductResults query={query} filters={params} />}
+            {activeTab === "locations" && <LocationResults query={query} filters={params} />}
+            {activeTab === "brands" && <BrandResults query={query} filters={params} />}
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

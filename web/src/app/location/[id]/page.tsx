@@ -87,7 +87,8 @@ export default function LocationPage({ params }: Props) {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto bg-bg">
+    <div className="flex-1 overflow-y-auto bg-bg flex justify-center w-full">
+      <div className="w-full max-w-[1130px] bg-bg min-h-full border-x border-border flex flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -510,5 +511,6 @@ export default function LocationPage({ params }: Props) {
         </div>
       </div>
     </div>
-  );
+  </div>
+);
 }

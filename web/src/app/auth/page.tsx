@@ -10,7 +10,8 @@ export default function AuthPage() {
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
 
   return (
-    <div className="flex-1 flex bg-bg min-h-0">
+    <div className="flex-1 flex bg-bg justify-center w-full min-h-0">
+      <div className="w-full max-w-[1130px] bg-bg min-h-full border-x border-border flex overflow-hidden">
       {/* Left Brand Panel */}
       <div className="w-[440px] bg-[#1C1917] text-white py-11 px-10 flex flex-col shrink-0">
         <Link href="/" className="flex items-center gap-2.5 mb-9 hover:opacity-80 transition-opacity">
@@ -52,6 +53,7 @@ export default function AuthPage() {
           {step === "verify" && <AuthVerify email={email} otp={otp} setOtp={setOtp} onBack={() => setStep("email")} onSuccess={() => setStep("success")} />}
           {step === "success" && <AuthSuccess />}
         </div>
+      </div>
       </div>
     </div>
   );

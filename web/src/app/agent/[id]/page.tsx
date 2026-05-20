@@ -71,7 +71,8 @@ export default function AgentPage({ params }: Props) {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto bg-bg">
+    <div className="flex-1 overflow-y-auto bg-bg flex justify-center w-full">
+      <div className="w-full max-w-[1130px] bg-bg min-h-full border-x border-border flex flex-col">
       {/* JSON-LD Script */}
       <script
         type="application/ld+json"
@@ -487,5 +488,6 @@ export default function AgentPage({ params }: Props) {
         </div>
       </div>
     </div>
-  );
+  </div>
+);
 }
